@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Dimensions } from 'react-native';
-import Entypo from 'react-native-vector-icons/Entypo';
+// import Entypo from 'react-native-vector-icons/Entypo';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useNavigation } from '@react-navigation/native';
 import type { StackNavigationProp } from '@react-navigation/stack';
@@ -23,11 +23,11 @@ export default function LearnScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.cardRow}>
           <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('TheoryScreen')}>
-            <Entypo name="book" size={scale(48)} color="#4a6f43" style={styles.cardIcon1} />
+            <Ionicons name="book-outline" size={scale(48)} color="#4a6f43" style={styles.cardIcon1} />
             <Text style={styles.text2}>LÝ THUYẾT</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('ExerciseScreen')}>
-            <Entypo name="clipboard" size={scale(44)} color="#4a6f43" style={styles.cardIcon2} />
+            <Ionicons name="clipboard-outline" size={scale(44)} color="#4a6f43" style={styles.cardIcon2} />
             <Text style={styles.text1}>BÀI TẬP</Text>
           </TouchableOpacity>
         </View>

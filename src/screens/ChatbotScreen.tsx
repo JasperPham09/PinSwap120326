@@ -26,6 +26,16 @@ import React from 'react';
 import type { Message } from "../@types/types"
 import prompts from '../docs/prompts.json';
 
+interface GeminiApiResponse {
+  candidates?: {
+    content?: {
+      parts?: {
+        text?: string;
+      }[];
+    };
+  }[];
+}
+
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
 
@@ -151,14 +161,15 @@ const ChatbotScreen = () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
-      })
+      });
+      const data = (await response.json()) as GeminiApiResponse;
+      // Now you can safely access data.candidates, etc.
 
       if (!response.ok) {
-        const errorData = await response.json()
+        const errorData = await response.json() as { error?: { message?: string } }
         throw new Error(errorData.error?.message || `HTTP error! status: ${response.status}`)
       }
 
-      const data = await response.json()
       const aiResponseText = data.candidates?.[0]?.content?.parts?.[0]?.text || "❌ Không có phản hồi từ AI."
 
       setMessages((prevMessages) => {

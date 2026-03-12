@@ -1,6 +1,6 @@
 "use client"
 
-import type React from "react"
+import React from "react"
 import { useState, useEffect } from "react"
 import {
   View,
@@ -30,7 +30,7 @@ type Post = {
   content: string
   createdAt: any
   comments: Comment[]
-  likes: number // ✅ Đã sửa: Thay đổi từ string[] sang number
+  likes: number
   caption: string
   users: string
   image?: string
