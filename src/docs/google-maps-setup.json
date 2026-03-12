@@ -1,0 +1,59 @@
+{
+  "title": "Google Maps Setup Guide",
+  "steps": [
+    {
+      "step": 1,
+      "title": "Get Google Maps API Key",
+      "description": "Go to Google Cloud Console and create API key",
+      "url": "https://console.cloud.google.com/",
+      "actions": [
+        "Create new project or select existing",
+        "Enable Maps SDK for Android",
+        "Create API Key in Credentials",
+        "Copy the API key"
+      ]
+    },
+    {
+      "step": 2,
+      "title": "Add API Key to AndroidManifest.xml",
+      "description": "Add meta-data tag with your API key",
+      "file": "android/app/src/main/AndroidManifest.xml",
+      "code": "<meta-data android:name=\"com.google.android.geo.API_KEY\" android:value=\"YOUR_API_KEY\"/>"
+    },
+    {
+      "step": 3,
+      "title": "Get SHA-1 Fingerprint",
+      "description": "Get debug keystore fingerprint for API key restriction",
+      "command": "keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android"
+    },
+    {
+      "step": 4,
+      "title": "Restrict API Key",
+      "description": "Add package name and SHA-1 to API key restrictions",
+      "package": "com.pinswap",
+      "note": "This improves security and prevents unauthorized usage"
+    },
+    {
+      "step": 5,
+      "title": "Rebuild App",
+      "description": "Clean and rebuild the app",
+      "commands": ["npx react-native run-android"]
+    }
+  ],
+  "troubleshooting": {
+    "common_issues": [
+      {
+        "issue": "API key not found",
+        "solution": "Check AndroidManifest.xml has correct meta-data tag"
+      },
+      {
+        "issue": "Map not loading",
+        "solution": "Verify API key is valid and Maps SDK is enabled"
+      },
+      {
+        "issue": "Billing error",
+        "solution": "Enable billing in Google Cloud Console"
+      }
+    ]
+  }
+}

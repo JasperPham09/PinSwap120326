@@ -1,0 +1,81 @@
+{
+  "title": "Map Alternatives Comparison",
+  "options": [
+    {
+      "id": "osm",
+      "name": "OpenStreetMap",
+      "urlTemplate": "https://www.openstreetmap.org/?mlat={lat}&mlon={lng}#map=18/{lat}/{lng}",
+      "icon": "earth",
+      "color": "#7EBC6F",
+      "setup": "Medium",
+      "image": "https://cdn-1.webcatalog.io/catalog/openstreetmap-wiki/openstreetmap-wiki-icon.png?v=1726657337321",
+      "pros": ["Completely free", "No API limits", "Open source"],
+      "cons": ["Less detailed than Google Maps", "Requires more setup"],
+      "best_for": "Budget-conscious projects"
+    },
+    {
+      "id": "mapbox",
+      "name": "Mapbox",
+      "urlTemplate": "https://www.mapbox.com/maps/?center={lng},{lat}&zoom=15",
+      "icon": "map",
+      "color": "#4264FB",
+      "setup": "Medium",
+      "image": "https://avatars.githubusercontent.com/u/600935?s=200&v=4",
+      "pros": ["Beautiful customization", "Good free tier", "Excellent documentation"],
+      "cons": ["Requires API key", "Can be expensive at scale"],
+      "best_for": "Custom styled maps"
+    },
+    {
+      "id": "here",
+      "name": "HERE Maps",
+      "urlTemplate": "https://share.here.com/l/{lat},{lng}",
+      "icon": "location-sharp",
+      "color": "#00AFAA",
+      "setup": "Medium",
+      "image": "https://img.vn.my-best.com/product_images/1b0ace5ee0e146f89661d23cb80cd2c7.png?ixlib=rails-4.3.1&q=70&lossless=0&w=800&h=800&fit=clip&s=bcee8b055d3c7c63408e68f1ffcf5719",
+      "pros": ["Generous free tier", "Good for navigation", "Offline support"],
+      "cons": ["Less popular", "Requires API key"],
+      "best_for": "Navigation-heavy apps"
+    },
+    {
+      "id": "google",
+      "name": "Google Maps",
+      "urlTemplate": "https://www.google.com/maps/search/?api=1&query={lat},{lng}",
+      "icon": "map",
+      "color": "#4285F4",
+      "setup": "Hard",
+      "image": "https://cdn.prod.website-files.com/657639ebfb91510f45654149/67b4c2a368f881fb2d62816a_google-map-icon.png",
+      "pros": ["Most accurate data", "Best user experience", "Familiar to users"],
+      "cons": ["Requires API key", "Can be expensive", "Complex setup"],
+      "best_for": "Production apps with budget"
+    },
+    {
+      "id": "waze",
+      "name": "Waze",
+      "urlTemplate": "https://waze.com/ul?ll={lat},{lng}&navigate=yes",
+      "icon": "navigate",
+      "color": "#00D4AA",
+      "setup": "Easy",
+      "image": "https://img.utdstc.com/icon/b39/6f7/b396f720a7eac6d988e7ef38efcb49028e9d99c54598d7033dc6fe8f2279dfd9:200",
+      "pros": ["Community-driven", "Real-time traffic updates", "Good for navigation"],
+      "cons": ["Less detailed maps", "Requires internet connection"],
+      "best_for": "Real-time navigation"
+    },
+    {
+      "id": "apple",
+      "name": "Apple Maps",
+      "urlTemplate": "http://maps.apple.com/?q={lat},{lng}",
+      "icon": "location",
+      "color": "#007AFF",
+      "setup": "Easy",
+      "image": "https://www.apple.com/v/maps/d/images/overview/intro_icon__dfyvjc1ohbcm_large.png",
+      "pros": ["Integrated on iOS", "Good UI", "No API key needed"],
+      "cons": ["Only for Apple devices", "Limited outside US"],
+      "best_for": "iOS users"
+    }
+  ],
+  "recommendation": {
+    "for_pinswap": "Device Default Maps",
+    "reason": "Perfect for battery collection points - simple, free, works immediately"
+  }
+}

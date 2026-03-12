@@ -1,0 +1,362 @@
+[
+  {
+    "id": 1,
+    "question": "Pin điện có thể gây ô nhiễm môi trường chủ yếu do loại chất nào?",
+    "options": [
+      "Kim loại nặng.",
+      "Hợp chất hữu cơ.",
+      "Nước.",
+      "Khí trơ."
+    ],
+    "answer": 0,
+    "explanation": "Kim loại nặng như chì, cadmium, và thủy ngân trong pin rất độc hại với môi trường."
+  },
+  {
+    "id": 2,
+    "question": "Loại pin nào dưới đây chứa thủy ngân – một chất rất độc hại?",
+    "options": [
+      "Pin lithium-ion.",
+      "Pin kẽm-carbon.",
+      "Pin kiềm (alkaline).",
+      "Pin nút áo."
+    ],
+    "answer": 3,
+    "explanation": "Pin nút áo thường chứa thủy ngân để cải thiện hiệu năng."
+  },
+  {
+    "id": 3,
+    "question": "Khi pin được chôn lấp, chúng có thể gây nguy hiểm nào?",
+    "options": [
+      "Nổ.",
+      "Ô nhiễm đất và nước ngầm.",
+      "Tạo khí độc.",
+      "Tăng nhiệt độ môi trường."
+    ],
+    "answer": 1,
+    "explanation": "Kim loại nặng từ pin rò rỉ gây ô nhiễm đất và nước ngầm."
+  },
+  {
+    "id": 4,
+    "question": "Tại sao việc tái chế pin quan trọng?",
+    "options": [
+      "Để giảm chi phí sản xuất.",
+      "Để bảo tồn tài nguyên thiên nhiên và giảm ô nhiễm.",
+      "Để sản xuất thêm nhiều điện.",
+      "Để làm đẹp môi trường."
+    ],
+    "answer": 1,
+    "explanation": "Tái chế pin giúp thu hồi kim loại quý và giảm tác động môi trường."
+  },
+  {
+    "id": 5,
+    "question": "Loại pin nào phổ biến nhất trong các thiết bị điện tử hiện đại?",
+    "options": [
+      "Pin chì-acid.",
+      "Pin lithium-ion.",
+      "Pin kẽm-carbon.",
+      "Pin kiềm."
+    ],
+    "answer": 1,
+    "explanation": "Pin lithium-ion nhẹ và có hiệu năng cao."
+  },
+  {
+    "id": 6,
+    "question": "Pin lithium-ion có nguy cơ gây hại môi trường vì lý do gì?",
+    "options": [
+      "Gây cháy nổ.",
+      "Khó tái chế và chứa hóa chất độc hại.",
+      "Dễ bị rò rỉ điện.",
+      "Tốn năng lượng sản xuất."
+    ],
+    "answer": 1,
+    "explanation": "Việc tái chế pin lithium-ion đòi hỏi công nghệ cao và chứa chất độc hại."
+  },
+  {
+    "id": 7,
+    "question": "Kim loại nào trong pin chì-acid có thể gây ô nhiễm nặng nếu không được xử lý đúng cách?",
+    "options": [
+      "Kẽm.",
+      "Chì.",
+      "Đồng.",
+      "Lithium."
+    ],
+    "answer": 1,
+    "explanation": "Chì là thành phần chính trong pin chì-acid và rất độc hại cho môi trường."
+  },
+  {
+    "id": 8,
+    "question": "Tại sao pin bị vứt bỏ không đúng cách lại có nguy cơ gây cháy nổ?",
+    "options": [
+      "Do chứa nước.",
+      "Do phản ứng hóa học bên trong pin tạo nhiệt.",
+      "Do cấu trúc vỏ ngoài yếu.",
+      "Do pin quá nặng."
+    ],
+    "answer": 1,
+    "explanation": "Một số pin, đặc biệt là pin lithium-ion, dễ bị ngắn mạch hoặc phản ứng hóa học không kiểm soát, gây cháy nổ."
+  },
+  {
+    "id": 9,
+    "question": "Chất nào sau đây có thể được tái chế từ pin lithium-ion?",
+    "options": [
+      "Thủy ngân.",
+      "Cadmium.",
+      "Lithium và cobalt.",
+      "Chì và acid."
+    ],
+    "answer": 2,
+    "explanation": "Pin lithium-ion chứa lithium và cobalt, những kim loại có giá trị cao."
+  },
+  {
+    "id": 10,
+    "question": "Loại pin nào thường được sử dụng trong các thiết bị lưu trữ năng lượng tái tạo như năng lượng mặt trời?",
+    "options": [
+      "Pin kẽm-carbon.",
+      "Pin lithium-ion.",
+      "Pin kiềm.",
+      "Pin nút áo."
+    ],
+    "answer": 1,
+    "explanation": "Pin lithium-ion có dung lượng cao và khả năng sạc lại, phù hợp cho lưu trữ năng lượng."
+  },
+  {
+    "id": 11,
+    "question": "Hành động nào dưới đây giúp giảm ô nhiễm từ pin?",
+    "options": [
+      "Vứt pin vào thùng rác chung.",
+      "Tái chế pin tại các điểm thu gom chuyên dụng.",
+      "Lưu trữ pin đã qua sử dụng tại nhà.",
+      "Đốt pin để tiêu hủy."
+    ],
+    "answer": 1,
+    "explanation": "Tái chế tại các điểm thu gom giúp xử lý pin đúng cách, giảm tác động môi trường."
+  },
+  {
+    "id": 12,
+    "question": "Pin nào sau đây được xem là thân thiện với môi trường nhất?",
+    "options": [
+      "Pin chì-acid.",
+      "Pin lithium-ion.",
+      "Pin kiềm không chứa thủy ngân.",
+      "Pin nút áo."
+    ],
+    "answer": 2,
+    "explanation": "Pin kiềm hiện đại không chứa thủy ngân, ít độc hại hơn các loại pin khác."
+  },
+  {
+    "id": 13,
+    "question": "Một trong những tác động chính của việc chôn lấp pin là gì?",
+    "options": [
+      "Làm tăng nhiệt độ đất.",
+      "Gây rò rỉ kim loại nặng vào đất và nước ngầm.",
+      "Tạo khí CO2 độc hại.",
+      "Làm tăng nồng độ oxygen trong đất."
+    ],
+    "answer": 1,
+    "explanation": "Kim loại nặng trong pin có thể rò rỉ vào đất và nước ngầm, gây ô nhiễm lâu dài."
+  },
+  {
+    "id": 14,
+    "question": "Quá trình xử lý nào giúp tái chế hiệu quả các kim loại từ pin?",
+    "options": [
+      "Chôn lấp.",
+      "Thiêu đốt.",
+      "Tách hóa học và nhiệt luyện.",
+      "Nén và đè ép."
+    ],
+    "answer": 2,
+    "explanation": "Tách hóa học và nhiệt luyện là phương pháp tái chế hiệu quả để thu hồi kim loại từ pin."
+  },
+  {
+    "id": 15,
+    "question": "Yếu tố nào sau đây góp phần làm tăng nguy cơ ô nhiễm khi tái chế pin không đúng cách?",
+    "options": [
+      "Sử dụng công nghệ tái chế thủ công.",
+      "Đốt pin trong lò nhiệt độ thấp.",
+      "Tái chế pin trong môi trường không kiểm soát.",
+      "Tái chế pin lithium-ion với pin kiềm."
+    ],
+    "answer": 2,
+    "explanation": "Việc tái chế trong môi trường không kiểm soát có thể giải phóng khí độc và chất ô nhiễm."
+  },
+  {
+    "id": 16,
+    "question": "Tổ chức hoặc cơ quan nào thường chịu trách nhiệm thu gom và xử lý pin đã qua sử dụng?",
+    "options": [
+      "Ngân hàng.",
+      "Công ty sản xuất pin.",
+      "Chính quyền địa phương và các tổ chức môi trường.",
+      "Các nhà bán lẻ thực phẩm."
+    ],
+    "answer": 2,
+    "explanation": "Chính quyền địa phương và các tổ chức môi trường thường tổ chức thu gom và xử lý pin đúng cách."
+  },
+  {
+    "id": 17,
+    "question": "Phản ứng nào dưới đây trong pin có thể tạo ra khí độc nếu không được xử lý đúng cách?",
+    "options": [
+      "Phản ứng khử H2O tạo H2.",
+      "Phản ứng oxi hóa Cl- tạo Cl2.",
+      "Phản ứng điện phân Na+ tạo Na.",
+      "Phản ứng khử O2 tạo H2O."
+    ],
+    "answer": 1,
+    "explanation": "Khi oxi hóa Cl- trong pin, khí Cl2 độc hại có thể thoát ra môi trường."
+  },
+  {
+    "id": 18,
+    "question": "Trong pin chì-acid, chất nào có thể gây ô nhiễm nghiêm trọng khi rò rỉ?",
+    "options": [
+      "H2SO4.",
+      "NaCl.",
+      "H2O.",
+      "CO2."
+    ],
+    "answer": 0,
+    "explanation": "Sulfuric acid (H2SO4) từ pin chì-acid rất nguy hiểm, gây ăn mòn và ô nhiễm nước ngầm."
+  },
+  {
+    "id": 19,
+    "question": "Phản ứng tạo ra khí O2 trong pin thường xảy ra ở đâu?",
+    "options": [
+      "Cực âm trong pin lithium-ion.",
+      "Cực dương trong quá trình điện phân nước.",
+      "Cực âm trong pin chì-acid.",
+      "Cực dương trong pin kẽm-carbon."
+    ],
+    "answer": 1,
+    "explanation": "Quá trình oxi hóa H2O ở cực dương giải phóng khí O2 trong điện phân nước."
+  },
+  {
+    "id": 20,
+    "question": "Phản ứng nào dưới đây trong pin lithium-ion có thể gây nguy cơ cháy nổ?",
+    "options": [
+      "Phản ứng của Li+ với O2.",
+      "Phản ứng nhiệt phân của chất điện phân hữu cơ.",
+      "Phản ứng giữa Cu và H2O.",
+      "Phản ứng giữa Zn và Cl2."
+    ],
+    "answer": 1,
+    "explanation": "Các chất điện phân hữu cơ trong pin lithium-ion dễ bị nhiệt phân gây cháy nổ."
+  },
+  {
+    "id": 21,
+    "question": "Khi pin bị hỏng và tiếp xúc với nước, khí nào sau đây có thể thoát ra?",
+    "options": [
+      "CO2.",
+      "H2.",
+      "SO2.",
+      "O3."
+    ],
+    "answer": 1,
+    "explanation": "Kim loại hoạt động trong pin phản ứng với nước giải phóng khí H2 dễ cháy."
+  },
+  {
+    "id": 22,
+    "question": "Chất nào trong pin có thể tạo ra khí độc NO2 khi phân hủy trong môi trường?",
+    "options": [
+      "NH4+.",
+      "NO3-.",
+      "Na+.",
+      "Cl-."
+    ],
+    "answer": 1,
+    "explanation": "Ion NO3- trong môi trường acid có thể phân hủy tạo khí NO2 độc hại."
+  },
+  {
+    "id": 23,
+    "question": "Khi pin bị đốt cháy trong điều kiện không kiểm soát, hợp chất nào sau đây có thể hình thành?",
+    "options": [
+      "Dioxin.",
+      "Citric acid.",
+      "Methanol.",
+      "Nước cất."
+    ],
+    "answer": 0,
+    "explanation": "Khi pin chứa nhựa hoặc hóa chất hữu cơ bị đốt, dioxin – một chất cực độc – có thể hình thành."
+  },
+  {
+    "id": 24,
+    "question": "Acid sulfuric rò rỉ từ pin chì-acid có tác động nào đến môi trường?",
+    "options": [
+      "Gây ô nhiễm không khí.",
+      "Làm giảm độ pH của đất và nước, gây acid hóa.",
+      "Làm tăng nhiệt độ môi trường.",
+      "Tạo lớp cách nhiệt trên đất."
+    ],
+    "answer": 1,
+    "explanation": "Sulfuric acid làm đất và nước trở nên acid, ảnh hưởng đến hệ sinh thái."
+  },
+  {
+    "id": 25,
+    "question": "Pin nào sau đây chứa cadmium – một chất cực kỳ độc hại?",
+    "options": [
+      "Pin lithium-ion.",
+      "Pin kẽm-carbon.",
+      "Pin nickel-cadmium (Ni-Cd).",
+      "Pin chì-acid."
+    ],
+    "answer": 2,
+    "explanation": "Pin Ni-Cd chứa cadmium, có thể gây hại nghiêm trọng cho sức khỏe và môi trường."
+  },
+  {
+    "id": 26,
+    "question": "Trong các phản ứng oxi hóa-khử của pin kẽm-carbon, chất nào thường bị oxi hóa?",
+    "options": [
+      "MnO2.",
+      "Zn.",
+      "NH4Cl.",
+      "Cu."
+    ],
+    "answer": 1,
+    "explanation": "Trong pin kẽm-carbon, Zn bị oxi hóa thành Zn2+, tạo ra dòng điện."
+  },
+  {
+    "id": 27,
+    "question": "Tại sao khí H2 thoát ra từ pin có thể gây nguy hiểm?",
+    "options": [
+      "Vì nó làm tăng độ ẩm không khí.",
+      "Vì nó dễ cháy và có thể gây nổ khi tiếp xúc với lửa.",
+      "Vì nó làm giảm hàm lượng O2 trong không khí.",
+      "Vì nó gây ngạt thở."
+    ],
+    "answer": 1,
+    "explanation": "H2 là khí dễ cháy, nếu tích tụ trong không gian kín có thể gây nổ khi gặp lửa."
+  },
+  {
+    "id": 28,
+    "question": "Hợp chất nào trong pin lithium-ion có thể gây ô nhiễm nếu rò rỉ?",
+    "options": [
+      "Nitric acid.",
+      "Dung môi hữu cơ và muối lithium.",
+      "Thủy ngân.",
+      "Chì."
+    ],
+    "answer": 1,
+    "explanation": "Các chất điện phân trong pin lithium-ion chứa dung môi hữu cơ và muối lithium, có thể gây ô nhiễm."
+  },
+  {
+    "id": 29,
+    "question": "Trong pin chì-acid, phản ứng nào xảy ra ở cực âm?",
+    "options": [
+      "Pb bị oxi hóa thành Pb2+.",
+      "PbO2 bị khử thành PbSO4.",
+      "H2O bị oxi hóa thành O2.",
+      "SO42- bị khử thành SO2."
+    ],
+    "answer": 0,
+    "explanation": "Ở cực âm, Pb bị oxi hóa thành Pb2+ và kết hợp với SO42- tạo PbSO4."
+  },
+  {
+    "id": 30,
+    "question": "Loại khí nào được tạo ra từ phản ứng phụ trong pin kiềm nếu có rò rỉ?",
+    "options": [
+      "O2.",
+      "NH3.",
+      "H2.",
+      "CO2."
+    ],
+    "answer": 2,
+    "explanation": "Phản ứng phụ trong pin kiềm có thể giải phóng H2 khi Zn phản ứng với nước."
+  }
+]

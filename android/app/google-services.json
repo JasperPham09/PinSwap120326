@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "950338116401",
+    "firebase_url": "https://pinswap-94f78-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "pinswap-94f78",
+    "storage_bucket": "pinswap-94f78.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:950338116401:android:ac8ff3d6f3d74ef5036e10",
+        "android_client_info": {
+          "package_name": "com.pinswap"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxktHfHcmKugPy2Od6r9x3pSkivL3Los4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:950338116401:android:ceb56dd99c47e2ab036e10",
+        "android_client_info": {
+          "package_name": "com.pinswap010825"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxktHfHcmKugPy2Od6r9x3pSkivL3Los4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

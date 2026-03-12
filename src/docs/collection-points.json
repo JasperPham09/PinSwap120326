@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1",
+    "name": "Điểm thu gom pin Tân Bình",
+    "address": "1A Nguyễn Hiến Lê, Phường 13, Tân Bình, TP.HCM",
+    "distance": "2.5km",
+    "phone": "028 3123 4567",
+    "hours": "8:00 - 17:00 (T2-T6)",
+    "coordinates": { "lat": 10.806279, "lng": 106.646124 }
+  },
+  {
+    "id": "2",
+    "name": "Trung tâm tái chế Quận 1",
+    "address": "123 Nguyễn Huệ, Quận 1, TP.HCM",
+    "distance": "5.2km",
+    "phone": "028 3987 6543",
+    "hours": "7:30 - 18:00 (T2-T7)",
+    "coordinates": { "lat": 10.774929, "lng": 106.701954 }
+  },
+    {
+        "id": "3",
+        "name": "Điểm thu gom pin Quận 3",
+        "address": "45 Lê Văn Sỹ, Phường 13, Quận 3, TP.HCM",
+        "distance": "3.8km",
+        "phone": "028 3930 1234",
+        "hours": "8:00 - 17:00 (T2-T6)",
+        "coordinates": { "lat": 10.778545, "lng": 106.688202 }
+    },
+    {
+        "id": "4",
+        "name": "Trung tâm tái chế pin Quận 5",
+        "address": "78 Trần Hưng Đạo, Phường 9, Quận 5, TP.HCM",
+        "distance": "4.1km",
+        "phone": "028 3855 6789",
+        "hours": "8:30 - 17:30 (T2-T6)",
+        "coordinates": { "lat": 10.762622, "lng": 106.663989 }
+    }
+]
