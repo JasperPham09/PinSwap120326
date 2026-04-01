@@ -66,7 +66,7 @@ export default function LearningScreen() {
         {sections.map((section, index) => (
           <TouchableOpacity key={index} onPress={() => navigation.navigate(section.screen as any)}>
             <View style={styles.card}>
-              <Entypo name="open-book" size={30} color="#2e7d32" style={styles.icon} />
+              <Ionicons name="journal-outline" size={30} color="#2e7d32" style={styles.icon} />
               <Text style={styles.text1}>{section.title}</Text>
             </View>
           </TouchableOpacity>

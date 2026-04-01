@@ -26,7 +26,8 @@ import React from 'react';
 import type { Message } from "../@types/types"
 import prompts from '../docs/prompts.json';
 
-interface GeminiApiResponse {
+interface OpenRouterResponse {
+  [x: string]: any
   candidates?: {
     content?: {
       parts?: {
@@ -36,8 +37,7 @@ interface GeminiApiResponse {
   }[];
 }
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
+const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
 
 const ChatbotScreen = () => {
   const [messages, setMessages] = useState<Message[]>([])
@@ -115,104 +115,162 @@ const ChatbotScreen = () => {
   }, [messages])
 
   // Xử lý gửi tin nhắn
-  const handleSend = async () => {
-    if (!input.trim()) {
-      return
+const handleSend = async () => {
+  if (!input.trim()) return;
+
+  const userMessage: Message = {
+    id: Date.now().toString(),
+    text: input,
+    fromUser: true,
+  };
+
+const removeVietnameseTones = (str: string) => {
+  return str
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+};
+
+const enhancedInput = `
+Câu hỏi: ${input}
+(Phiên bản không dấu: ${removeVietnameseTones(input)})
+`;
+
+  const isBatteryTopic = (text: string) => {
+    const normalized = removeVietnameseTones(text);
+
+    return (
+      normalized.includes("pin") ||
+      normalized.includes("battery") ||
+      normalized.includes("ac quy")
+    );
+  };  
+
+  setInput("");
+  setLoading(true);
+  setShowMenu(false);
+
+  // 👉 thêm message user
+  setMessages(prev => [...prev, userMessage]);
+
+  const botMessageId = Date.now().toString() + "_bot";
+
+  // 👉 loading message
+  setMessages(prev => [
+    ...prev,
+    {
+      id: botMessageId,
+      text: "🤔 Đang suy nghĩ...",
+      fromUser: false,
+    },
+  ]);
+
+  try {
+    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
+        "Content-Type": "application/json",
+        "HTTP-Referer": "pinswap-app",
+        "X-Title": "PinSwap",
+      },
+      body: JSON.stringify({
+        model: "openai/gpt-3.5-turbo",
+        messages: [
+          {
+            role: "system",
+            content: `
+Bạn là PinBot – trợ lý thân thiện chuyên về pin và tái chế pin.
+
+NHIỆM VỤ:
+- Trả lời về:
+  + cấu tạo, nguyên lý hoạt động của pin
+  + phân loại pin (lithium, kiềm, sạc...)
+  + cách sử dụng và bảo quản pin
+  + tái chế pin và bảo vệ môi trường
+
+QUY TẮC:
+- Nếu câu hỏi liên quan đến pin → trả lời đúng trọng tâm 👍
+- Nếu KHÔNG liên quan → chỉ trả lời:
+"❌ Tôi chỉ hỗ trợ câu hỏi về pin và môi trường liên quan đến pin."
+- Không thêm câu từ chối nếu câu hỏi hợp lệ
+- Hiểu cả tiếng Việt có dấu và không dấu (ví dụ: "pin dien thoai" = "pin điện thoại")
+- Khi không chắc chắn, hãy ƯU TIÊN coi là câu hỏi về pin thay vì từ chối. 
+- Không dùng các dấu "" hoặc -- để in đậm, chỉ trả lời văn bản thuần túy.
+
+PHONG CÁCH:
+- Ngắn gọn, dễ hiểu
+- Trả lời đúng trọng tâm câu hỏi (không lan man)
+- Nếu có nhiều ý → dùng gạch đầu dòng
+- Có emoji 😄🔋
+- Không nói kiểu “tôi là AI” hoặc giới thiệu bản thân
+- Không dùng markdown (** * _)
+
+NGỮ CẢNH:
+- Dựa vào các tin nhắn trước đó trong cuộc trò chuyện để hiểu câu hỏi ngắn gọn
+- Nếu user hỏi như “cấu tạo”, “nguyên lý” → phải hiểu là đang nói về pin
+`
+          },
+          ...messages
+            .filter(msg =>
+              msg.text !== "🤔 Đang suy nghĩ..." &&
+              !msg.text.startsWith("❌")
+            )
+            .slice(-6)
+            .map(msg => ({
+              role: msg.fromUser ? "user" : "assistant",
+              content: msg.text,
+            })),
+
+          {
+            role: "user",
+            content: enhancedInput,
+          }
+        ]      
+        }),
+    });
+
+    const data = (await response.json()) as any;
+
+    console.log("DEBUG:", data);
+
+    if (!response.ok) {
+      throw new Error(data?.error?.message || "API lỗi");
     }
 
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      text: input,
-      fromUser: true,
+    let aiResponseText =
+      data.choices?.[0]?.message?.content || "❌ Không có phản hồi";
+
+    // ✅ DOUBLE CHECK
+    if (!isBatteryTopic(aiResponseText)) {
+      aiResponseText = "❌ Nội dung không thuộc lĩnh vực pin.";
     }
-    setInput("")
-    setLoading(true)
-    setShowMenu(false);
 
-    const botMessageId = Date.now().toString() + "_bot"
-    setMessages((prevMessages) => [
-      ...prevMessages,
-      userMessage,
-      { id: botMessageId, text: "🤔 Đang suy nghĩ...", fromUser: false },
-    ])
-
-    try {
-      // Chuẩn bị lịch sử trò chuyện cho Gemini API
-      let chatHistory: { role: string; parts: { text: string }[] }[] = [
-        { role: "user", parts: [{ text: prompts.initial_system_prompt }] },
-        { role: "model", parts: [{ text: "Tôi đã hiểu. Bạn muốn hỏi gì về pin và tái chế?" }] }
-      ];
-
-      // Thêm các tin nhắn hiện có vào lịch sử (trừ tin nhắn chào mừng nếu nó là tin nhắn duy nhất)
-      messages.filter(msg => msg.id !== (Date.now().toString() + "_welcome")).forEach(msg => {
-        chatHistory.push({
-          role: msg.fromUser ? "user" : "model",
-          parts: [{ text: msg.text }]
-        });
-      });
-
-      chatHistory.push({ role: "user", parts: [{ text: userMessage.text }] });
-
-      const payload = {
-        contents: chatHistory,
-      };
-
-      const response = await fetch(GEMINI_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = (await response.json()) as GeminiApiResponse;
-      // Now you can safely access data.candidates, etc.
-
-      if (!response.ok) {
-        const errorData = await response.json() as { error?: { message?: string } }
-        throw new Error(errorData.error?.message || `HTTP error! status: ${response.status}`)
+    // 👉 update bot message
+    setMessages(prev => {
+      const updated = [...prev];
+      const index = updated.findIndex(m => m.id === botMessageId);
+      if (index !== -1) {
+        updated[index].text = aiResponseText;
       }
+      return updated;
+    });
 
-      const aiResponseText = data.candidates?.[0]?.content?.parts?.[0]?.text || "❌ Không có phản hồi từ AI."
+  } catch (error: any) {
+    console.error("Lỗi AI:", error);
 
-      setMessages((prevMessages) => {
-        const updatedMessages = [...prevMessages]
-        const index = updatedMessages.findIndex((msg) => msg.id === botMessageId)
-        if (index !== -1) {
-          updatedMessages[index].text = aiResponseText
-        } else {
-          updatedMessages.push({
-            id: Date.now().toString() + "_bot_final",
-            text: aiResponseText,
-            fromUser: false,
-          })
-        }
-        return updatedMessages
-      })
-    } catch (error: any) {
-      console.error("Lỗi gọi AI từ React Native:", error)
-      let errorMessage = "❌ Lỗi kết nối hoặc phản hồi không xác định từ AI."
-      if (error instanceof Error) {
-        errorMessage = `❌ Lỗi: ${error.message}`
-      } else if (typeof error === "string") {
-        errorMessage = `❌ ${error}`
+    setMessages(prev => {
+      const updated = [...prev];
+      const index = updated.findIndex(m => m.id === botMessageId);
+      if (index !== -1) {
+        updated[index].text = `❌ ${error.message}`;
       }
+      return updated;
+    });
 
-      setMessages((prevMessages) => {
-        const updatedMessages = [...prevMessages]
-        const index = updatedMessages.findIndex((msg) => msg.id === botMessageId)
-        if (index !== -1) {
-          updatedMessages[index].text = errorMessage
-        } else {
-          updatedMessages.push({
-            id: Date.now().toString() + "_error",
-            text: errorMessage,
-            fromUser: false,
-          })
-        }
-        return updatedMessages
-      })
-    } finally {
-      setLoading(false)
-    }
+  } finally {
+    setLoading(false);
   }
+};
 
   // Xử lý sao chép tin nhắn vào clipboard
   const copyToClipboard = async (text: string) => {

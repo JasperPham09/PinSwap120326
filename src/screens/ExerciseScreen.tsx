@@ -42,7 +42,7 @@ export default function ExerciseScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <ExerciseCard
           title="CÂU HỎI PIN ĐIỆN VÀ MÔI TRƯỜNG"
-          icon="book"
+          icon="open-outline"
           numQuestions={30}
           timeMinutes={10}
           onPress={() => confirmStart('QuizScreen', 10, 10)}
@@ -85,7 +85,7 @@ const ExerciseCard = ({
       <Text style={styles.meta}>📄 {numQuestions} câu hỏi | ⏰ {timeMinutes} phút</Text>
     </View>
     <View style={styles.iconBottomRight}>
-      <Entypo name={icon} size={36} color="#2e7d32" />
+      <Ionicons name={icon} size={36} color="#2e7d32" />
     </View>
   </TouchableOpacity>
 );

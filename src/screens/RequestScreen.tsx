@@ -175,6 +175,9 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     textAlign: 'center',
     color: '#2E7D32',
+    backgroundColor: '#C8E6C9',
+    borderRadius: 30,
+    paddingVertical: 10,
   },
   inputGroup: {
     marginBottom: 14,

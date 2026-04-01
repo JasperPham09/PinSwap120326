@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
-import { View, Text, TextInput, TouchableOpacity, Alert, StyleSheet, ActivityIndicator, Image, Dimensions } from "react-native"
+import { View, Text, TextInput, TouchableOpacity, Alert, StyleSheet, ActivityIndicator, Image, Dimensions, KeyboardAvoidingView, Platform, ScrollView, TouchableWithoutFeedback, Keyboard } from "react-native"
 import auth from '@react-native-firebase/auth'; 
 import firestore from '@react-native-firebase/firestore'
 import { useNavigation } from "@react-navigation/native"
@@ -49,48 +49,40 @@ const RegisterScreen: React.FC = () => {
 
     setLoading(true)
     try {
+      // 1. Tạo account
       const userCredential = await auth().createUserWithEmailAndPassword(email, password)
       const user = userCredential.user
 
-      await user.updateProfile({
-        displayName: name.trim(),
-      })
+      // 2. Cập nhật Profile & Firestore song song
+      await Promise.all([
+        user.updateProfile({ displayName: name.trim() }),
+        firestore().collection("users").doc(user.uid).set({
+          uid: user.uid,
+          name: name.trim(),
+          email: email.toLowerCase(),
+          title: "Người mới",
+          points: 0,
+          maxPoints: 0,
+          followers: [],
+          following: [],
+          history: [],
+          rank: 0,
+          avatar: null,
+          bio: "",
+          createdAt: firestore.FieldValue.serverTimestamp(),
+          updatedAt: firestore.FieldValue.serverTimestamp(),
+        })
+      ])
 
-      await firestore().collection("users").doc(user.uid).set({
-        uid: user.uid,
-        name: name.trim(),
-        email: email.toLowerCase(),
-        title: "Người dùng mới",
-        points: 0,
-        maxPoints: 0,
-        followers: [],
-        following: [],
-        history: [],
-        rank: 0,
-        avatar: null,
-        avatarURL: null,
-        bio: "",
-        createdAt: firestore.FieldValue.serverTimestamp(),
-        updatedAt: firestore.FieldValue.serverTimestamp(),
-      })
+      // 3. Chỉ dùng 1 Alert duy nhất. Khi user nhấn OK, app sẽ tự vào trong.
+      Alert.alert(
+        "Thành công", 
+        "Chào mừng bạn đến với PinSwap!", 
+        [{ text: "Bắt đầu ngay" }]
+      )
 
-      setTimeout(() => {
-        Alert.alert("Thành công", "Đăng ký thành công! Chào mừng bạn đến với PinSwap!", [
-          {
-            text: "OK",
-            onPress: () => {
-              setName("")
-              setEmail("")
-              setPassword("")
-              setConfirmPassword("")
-              navigation.replace("MainTabs")
-            },
-          },
-        ])
-      }, 500)
     } catch (error: any) {
       console.error("Register error:", error)
-
       let errorMessage = "Đăng ký thất bại!"
 
       switch (error.code) {
@@ -110,21 +102,25 @@ const RegisterScreen: React.FC = () => {
           errorMessage = error.message || "Đăng ký thất bại!"
       }
 
-      setTimeout(() => {
-        Alert.alert("Lỗi", errorMessage)
-      }, 100)
+      Alert.alert("Lỗi", errorMessage)
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView 
+    behavior={Platform.OS === "ios" ? "padding" : "height"}
+    style={{ flex: 1 }}
+  >
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+      <ScrollView contentContainerStyle={{ flexGrow: 1 }} bounces={false}>
+        <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>
           PIN<Text style={styles.highlight}>SWAP</Text>
         </Text>
-        <Text style={styles.subtitle}>Vì Trái Đất Xanh</Text>
+        <Text style={styles.subtitle}>Vì Một Hành Tinh Xanh</Text>
       </View>
 
       <View style={styles.form}>
@@ -177,7 +173,7 @@ const RegisterScreen: React.FC = () => {
         </TouchableOpacity>
       </View>
 
-      <Text style={styles.bottomText}>
+      {/* <Text style={styles.bottomText}>
         <Text style={styles.orText}>
           or
         </Text>
@@ -191,7 +187,7 @@ const RegisterScreen: React.FC = () => {
         <TouchableOpacity>
           <Image source={require("../assets/images/google-logo.png")} style={styles.googlelogo}/>
         </TouchableOpacity>
-      </View>
+      </View> */}
 
       <Text style={styles.footerText}>
         Đã có tài khoản?{" "}
@@ -199,7 +195,10 @@ const RegisterScreen: React.FC = () => {
           Đăng nhập ngay
         </Text>
       </Text>
-    </View>
+        </View>
+      </ScrollView>
+    </TouchableWithoutFeedback>
+  </KeyboardAvoidingView>
   )
 }
 

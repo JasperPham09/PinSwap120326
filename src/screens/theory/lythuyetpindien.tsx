@@ -23,11 +23,11 @@ type LearningStackParamList = {
 type NavigationProp = StackNavigationProp<LearningStackParamList>;
 
 const items = [
-  { title: 'I. Cặp oxi hóa – khử', screen: 'I', icon: 'arrow-bold-right' },
-  { title: 'II. Điện cực', screen: 'II', icon: 'flash' },
-  { title: 'III. Thế điện cực', screen: 'III', icon: 'gauge' },
+  { title: 'I. Cặp oxi hóa – khử', screen: 'I', icon: 'open-outline' },
+  { title: 'II. Điện cực', screen: 'II', icon: 'flash-outline' },
+  { title: 'III. Thế điện cực', screen: 'III', icon: 'speedometer-outline' },
   { title: 'VI. Dãy điện hóa', screen: 'IV', icon: 'list' },
-  { title: 'V. Nguyên tố điện hóa', screen: 'V', icon: 'lab-flask' },
+  { title: 'V. Nguyên tố điện hóa', screen: 'V', icon: 'flask-outline' },
 ];
 
 export default function LearningScreen() {
@@ -50,7 +50,7 @@ export default function LearningScreen() {
             style={styles.card}
             onPress={() => navigation.navigate(item.screen as any)}
           >
-            <Entypo name={item.icon as any} size={36} color="#2e7d32" style={styles.icon} />
+            <Ionicons name={item.icon as any} size={36} color="#2e7d32" style={styles.icon} />
             <Text style={styles.cardText}>{item.title}</Text>
           </TouchableOpacity>
         ))}

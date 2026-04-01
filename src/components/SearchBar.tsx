@@ -1,4 +1,4 @@
-import type React from "react"
+import React from "react"
 import { View, TextInput, StyleSheet, TouchableOpacity } from "react-native"
 import Ionicons from "react-native-vector-icons/Ionicons"
 

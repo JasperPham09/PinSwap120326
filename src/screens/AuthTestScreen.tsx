@@ -1,6 +1,6 @@
 "use client"
 
-import type React from "react"
+import React from "react"
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Alert } from "react-native"
 import useAuth from "../contexts/AuthContext"
 import { useAuthCheck, checkAuthStatus, signOutUser, handleAuthError } from "../hooks/useAuthCheck"

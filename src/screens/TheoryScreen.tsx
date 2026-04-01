@@ -31,17 +31,17 @@ export default function TheoryScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.grid}>
           <TouchableOpacity style={styles.card} onPress={() => navigation.navigate("lythuyetpindien")}>
-            <Entypo name="book" size={36} color="#2e7d32" />
+            <Ionicons name="book-outline" size={36} color="#2e7d32" />
             <Text style={styles.text}>Lý Thuyết Pin Điện</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.card} onPress={() => navigation.navigate("pindienvamoitruong")}>
-            <Entypo name="battery" size={36} color="#2e7d32" />
+            <Ionicons name="battery-dead" size={36} color="#2e7d32" />
             <Text style={styles.text}>Pin Điện Và Môi Trường</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.card} onPress={() => navigation.navigate("thuhoixulypincu")}>
-            <Entypo name="tools" size={36} color="#2e7d32" />
+            <Ionicons name="construct-outline" size={36} color="#2e7d32" />
             <Text style={styles.text}>Thu Hồi Và Xử Lý Pin Cũ</Text>
           </TouchableOpacity>
 

@@ -40,6 +40,9 @@ import UserProfile from "../screens/UserProfileScreen";
 import ChatScreen from "../screens/ChatScreen";
 import FollowingList from "../screens/FollowingListScreen";
 import ChatListScreen from "../screens/ChatListScreen";
+import GroupScreen from "../screens/GroupScreen";
+import GroupDetailScreen from "../screens/GroupDetailScreen";
+import ChatGroupScreen from "../screens/ChatGroupScreen";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -89,6 +92,9 @@ const AppNavigator = () => {
         <Stack.Screen name="ChatScreen" component={ChatScreen} />
         {/* <Stack.Screen name="FollowingListScreen" component={FollowingList} /> */}
         <Stack.Screen name="ChatListScreen" component={ChatListScreen} />
+        <Stack.Screen name="GroupScreen" component={GroupScreen} />
+        <Stack.Screen name="GroupDetail" component={GroupDetailScreen} />
+        <Stack.Screen name="ChatGroupScreen" component={ChatGroupScreen} />
       </Stack.Navigator>
   );
 };

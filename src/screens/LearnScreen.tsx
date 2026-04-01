@@ -23,18 +23,18 @@ export default function LearnScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.cardRow}>
           <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('TheoryScreen')}>
-            <Ionicons name="book-outline" size={scale(48)} color="#4a6f43" style={styles.cardIcon1} />
+            <Ionicons name="library-outline" size={scale(48)} color="#4a6f43" style={styles.cardIcon1} />
             <Text style={styles.text2}>LÝ THUYẾT</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('ExerciseScreen')}>
-            <Ionicons name="clipboard-outline" size={scale(44)} color="#4a6f43" style={styles.cardIcon2} />
+            <Ionicons name="reader-outline" size={scale(44)} color="#4a6f43" style={styles.cardIcon2} />
             <Text style={styles.text1}>BÀI TẬP</Text>
           </TouchableOpacity>
         </View>
 
         <View style={styles.infoBox}>
           <View style={styles.infoHeader}>
-            <Ionicons name="information-circle" size={scale(24)} color="#4a6f43" />
+            <Ionicons name="information-circle-outline" size={scale(24)} color="#4a6f43" />
             <Text style={styles.infoTitle}>  Giới thiệu về pin điện</Text>
           </View>
           <Text style={styles.infoText}>

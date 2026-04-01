@@ -10,6 +10,7 @@ import {
   FlatList,
   TextInput,
   Image,
+  ActivityIndicator,
 } from "react-native";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import { useNavigation } from "@react-navigation/native";
@@ -19,51 +20,57 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RootStackParamList, User } from "../@types/types";
 
 const ChatListScreen = () => {
-  const navigation =
-    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [search, setSearch] = useState("");
   const [users, setUsers] = useState<User[]>([]);
-  const [, setCurrentUid] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const currentUser = auth().currentUser;
     if (!currentUser) return;
-    setCurrentUid(currentUser.uid);
 
-    const fetchFriends = async () => {
-      try {
-        // Lấy danh sách bạn bè (id)
-        const friendsSnap = await firestore()
-          .collection("friends")
-          .doc(currentUser.uid)
-          .collection("list")
-          .get();
-
+    // Lắng nghe realtime danh sách bạn bè
+    const unsubscribeFriends = firestore()
+      .collection("friends")
+      .doc(currentUser.uid)
+      .collection("list")
+      .onSnapshot(async (friendsSnap) => {
         const friendIds = friendsSnap.docs.map((doc) => doc.id);
 
         if (friendIds.length === 0) {
           setUsers([]);
+          setLoading(false);
           return;
         }
 
-        // Lấy thông tin user theo danh sách friendIds
-        const usersSnap = await firestore()
-          .collection("users")
-          .where(firestore.FieldPath.documentId(), "in", friendIds)
-          .get();
+        try {
+          // Xử lý giới hạn 30 ID của Firestore bằng cách chia nhỏ mảng
+          const chunks = [];
+          for (let i = 0; i < friendIds.length; i += 30) {
+            chunks.push(friendIds.slice(i, i + 30));
+          }
 
-        const data = usersSnap.docs.map((doc) => ({
-          uid: doc.id,
-          ...doc.data(),
-        })) as User[];
+          const allUsers: User[] = [];
+          for (const chunk of chunks) {
+            const usersSnap = await firestore()
+              .collection("users")
+              .where(firestore.FieldPath.documentId(), "in", chunk)
+              .get();
 
-        setUsers(data);
-      } catch (err) {
-        console.error("Lỗi lấy bạn bè:", err);
-      }
-    };
+            usersSnap.docs.forEach((doc) => {
+              allUsers.push({ uid: doc.id, ...doc.data() } as User);
+            });
+          }
 
-    fetchFriends();
+          setUsers(allUsers);
+        } catch (err) {
+          console.error("Lỗi lấy thông tin bạn bè:", err);
+        } finally {
+          setLoading(false);
+        }
+      });
+
+    return () => unsubscribeFriends(); // Hủy lắng nghe khi thoát màn hình
   }, []);
 
   const filteredUsers = users.filter((u) =>
@@ -92,15 +99,16 @@ const ChatListScreen = () => {
       />
       <View style={styles.userInfo}>
         <Text style={styles.userName}>{item.name}</Text>
-        <Text style={styles.lastMessage}>Bấm để trò chuyện</Text>
+        <Text style={styles.lastMessage} numberOfLines={1}>
+           Bấm để trò chuyện
+        </Text>
       </View>
-      <Ionicons name="chevron-forward" size={20} color="#aaa" />
+      <Ionicons name="chevron-forward" size={18} color="#ccc" />
     </TouchableOpacity>
   );
 
   return (
     <View style={styles.container}>
-      {/* Search bar + Back button */}
       <View style={styles.searchRow}>
         <TouchableOpacity
           style={styles.backButton}
@@ -110,12 +118,7 @@ const ChatListScreen = () => {
         </TouchableOpacity>
 
         <View style={styles.searchBar}>
-          <Ionicons
-            name="search"
-            size={20}
-            color="#666"
-            style={{ marginRight: 6 }}
-          />
+          <Ionicons name="search" size={18} color="#999" style={{ marginRight: 8 }} />
           <TextInput
             style={styles.searchInput}
             placeholder="Tìm kiếm bạn bè..."
@@ -126,64 +129,63 @@ const ChatListScreen = () => {
         </View>
       </View>
 
-      {/* Danh sách user */}
-      <FlatList
-        data={filteredUsers}
-        keyExtractor={(item) => item.uid}
-        renderItem={renderItem}
-        ListEmptyComponent={
-          <View style={styles.emptyContainer}>
-            <Ionicons name="people-outline" size={50} color="#aaa" />
-            <Text style={styles.emptyText}>Không có bạn bè nào</Text>
-          </View>
-        }
-      />
+      {loading ? (
+        <View style={styles.emptyContainer}>
+          <ActivityIndicator size="large" color="#4CAF50" />
+        </View>
+      ) : (
+        <FlatList
+          data={filteredUsers}
+          keyExtractor={(item) => item.uid}
+          renderItem={renderItem}
+          ListEmptyComponent={
+            <View style={styles.emptyContainer}>
+              <Ionicons name="people-outline" size={60} color="#ddd" />
+              <Text style={styles.emptyText}>Chưa có bạn bè nào</Text>
+            </View>
+          }
+        />
+      )}
     </View>
   );
 };
 
+// ... Styles giữ nguyên hoặc tinh chỉnh nhẹ như bản trên
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#fff", padding: 12 },
-  searchRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 12,
-  },
+  searchRow: { flexDirection: "row", alignItems: "center", marginBottom: 16 },
   searchBar: {
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#f1f1f1",
-    borderRadius: 25,
+    backgroundColor: "#f5f5f5",
+    borderRadius: 12,
     paddingHorizontal: 12,
-    height: 42,
+    height: 45,
   },
-  searchInput: { flex: 1, fontSize: 15 },
+  searchInput: { flex: 1, fontSize: 16, color: "#333" },
   backButton: {
     marginRight: 10,
     backgroundColor: "#4CAF50",
-    padding: 10,
-    borderRadius: 25,
+    width: 45,
+    height: 45,
+    borderRadius: 12,
+    justifyContent: "center",
+    alignItems: "center",
   },
   userItem: {
     flexDirection: "row",
     alignItems: "center",
     paddingVertical: 12,
-    paddingHorizontal: 8,
     borderBottomWidth: 1,
-    borderBottomColor: "#eee",
+    borderBottomColor: "#f0f0f0",
   },
-  avatar: { width: 50, height: 50, borderRadius: 25, marginRight: 12 },
+  avatar: { width: 55, height: 55, borderRadius: 27.5, marginRight: 15 },
   userInfo: { flex: 1 },
-  userName: { fontSize: 16, fontWeight: "600", color: "#333" },
-  lastMessage: { fontSize: 13, color: "#777", marginTop: 2 },
-  emptyContainer: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    marginTop: 50,
-  },
-  emptyText: { marginTop: 8, color: "#666", fontSize: 15 },
+  userName: { fontSize: 17, fontWeight: "bold", color: "#333" },
+  lastMessage: { fontSize: 14, color: "#999", marginTop: 3 },
+  emptyContainer: { flex: 1, justifyContent: "center", alignItems: "center", marginTop: 100 },
+  emptyText: { marginTop: 10, color: "#999", fontSize: 16 },
 });
 
 export default ChatListScreen;

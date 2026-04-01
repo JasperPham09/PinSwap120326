@@ -20,9 +20,7 @@ import { uploadAvatarAndSaveUrl } from "../utils/uploadImageToSupabase";
 import Icon from "react-native-vector-icons/MaterialIcons";
 import Ionicons from "react-native-vector-icons/Ionicons";
 
-type EditProfileScreenNavigationProp = NativeStackNavigationProp<
-  RootStackParamList
->;
+type EditProfileScreenNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 const EditProfileScreen = () => {
   const navigation = useNavigation<EditProfileScreenNavigationProp>();
@@ -34,6 +32,14 @@ const EditProfileScreen = () => {
   const [imageUri, setImageUri] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
+  // Thêm state để lưu dữ liệu gốc ban đầu
+  const [originalData, setOriginalData] = useState({
+    name: "",
+    bio: "",
+    email: "",
+    imageUri: null as string | null,
+  });
+
   useEffect(() => {
     if (user) {
       const unsubscribe = firestore()
@@ -42,15 +48,54 @@ const EditProfileScreen = () => {
         .onSnapshot((doc) => {
           if (doc.exists()) {
             const data = doc.data();
-            setName(data?.name || "");
-            setBio(data?.bio || "");
-            setEmail(data?.email || "");
-            setImageUri(data?.avatarURL || null);
+            const initialName = data?.name || "";
+            const initialBio = data?.bio || "";
+            const initialEmail = data?.email || "";
+            const initialAvatar = data?.avatarURL || null;
+
+            setName(initialName);
+            setBio(initialBio);
+            setEmail(initialEmail);
+            setImageUri(initialAvatar);
+
+            // Lưu vào bản gốc để so sánh sau này
+            setOriginalData({
+              name: initialName,
+              bio: initialBio,
+              email: initialEmail,
+              imageUri: initialAvatar,
+            });
           }
         });
       return () => unsubscribe();
     }
   }, [user]);
+
+  // Hàm xử lý khi bấm Hủy
+  const handleCancel = () => {
+    const isChanged =
+      name !== originalData.name ||
+      bio !== originalData.bio ||
+      email !== originalData.email ||
+      imageUri !== originalData.imageUri;
+
+    if (isChanged) {
+      Alert.alert(
+        "Xác nhận hủy",
+        "Các thông tin chưa được lưu lại, bạn có muốn tiếp tục hủy không?",
+        [
+          { text: "Ở lại", style: "cancel" },
+          { 
+            text: "Tiếp tục hủy", 
+            style: "destructive", 
+            onPress: () => navigation.goBack() 
+          },
+        ]
+      );
+    } else {
+      navigation.goBack();
+    }
+  };
 
   const pickImage = async () => {
     const result = await launchImageLibrary({
@@ -80,13 +125,12 @@ const EditProfileScreen = () => {
         bio,
         email,
         avatar: avatarUrl,
-        avatarURL: avatarUrl,
         updatedAt: new Date(),
       });
-      Alert.alert(" Thành công", "Hồ sơ đã được cập nhật");
+      Alert.alert("Thành công", "Hồ sơ đã được cập nhật");
       navigation.goBack();
     } catch (error) {
-      console.error(" Lỗi lưu hồ sơ:", error);
+      console.error("Lỗi lưu hồ sơ:", error);
       Alert.alert("Lỗi", "Không thể lưu hồ sơ. Vui lòng thử lại.");
     } finally {
       setSaving(false);
@@ -144,17 +188,31 @@ const EditProfileScreen = () => {
         </View>
       </View>
 
-      <TouchableOpacity
-        style={[styles.saveButton, saving && { opacity: 0.7 }]}
-        onPress={handleSave}
-        disabled={saving}
-      >
-        {saving ? (
-          <ActivityIndicator color="#fff" />
-        ) : (
-          <Text style={styles.saveText}><Ionicons name="save" size={22} color="#fff" /></Text>
-        )}
-      </TouchableOpacity>
+      {/* Nhóm nút bấm */}
+      <View style={styles.buttonGroup}>
+        <TouchableOpacity
+          style={styles.cancelButton}
+          onPress={handleCancel}
+          disabled={saving}
+        >
+          <Text style={styles.cancelText}>Hủy</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[styles.saveButton, saving && { opacity: 0.7 }]}
+          onPress={handleSave}
+          disabled={saving}
+        >
+          {saving ? (
+            <ActivityIndicator color="#fff" />
+          ) : (
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              <Ionicons name="save" size={20} color="#fff" />
+              <Text style={styles.saveText}> Lưu</Text>
+            </View>
+          )}
+        </TouchableOpacity>
+      </View>
     </ScrollView>
   );
 };
@@ -237,20 +295,29 @@ const styles = StyleSheet.create({
     backgroundColor: "#fafafa",
   },
   saveButton: {
-    width: "100%",
+    flex: 2, // Nút lưu to hơn
     backgroundColor: "#4CAF50",
     paddingVertical: 14,
     borderRadius: 14,
     alignItems: "center",
-    shadowColor: "#000",
-    shadowOpacity: 0.15,
-    shadowOffset: { width: 0, height: 4 },
-    shadowRadius: 5,
+    marginLeft: 10,
     elevation: 4,
   },
-  saveText: {
-    color: "#fff",
-    fontWeight: "bold",
-    fontSize: 16,
+  saveText: { color: "#fff", fontWeight: "bold", fontSize: 16 },
+  cancelButton: {
+    flex: 1, // Nút hủy nhỏ hơn
+    backgroundColor: "#fff",
+    paddingVertical: 14,
+    borderRadius: 14,
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#ddd",
+    elevation: 2,
+  }, 
+  buttonGroup: {
+    flexDirection: "row",
+    width: "100%",
+    justifyContent: "space-between",
   },
+  cancelText: { color: "#666", fontWeight: "600", fontSize: 16 },
 });

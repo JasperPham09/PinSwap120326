@@ -9,6 +9,7 @@ import LearnScreen from "../screens/LearnScreen"
 import HistoryScreen from "../screens/HistoryScreen"
 import EditProfileScreen from "../screens/EditProfileScreen"
 import ConfirmScreen from "../screens/ConfirmScreen"
+import GroupScreen from "../screens/GroupScreen"
 
 export type ProfileStackParamList = {
   Profile: undefined
@@ -26,6 +27,7 @@ export type ProfileStackParamList = {
     address: string
     timeSlot: string
   }
+  GroupScreen: undefined
 }
 
 const Stack = createNativeStackNavigator<ProfileStackParamList>()
@@ -79,6 +81,11 @@ const ProfileNavigator: React.FC = () => {
           name="ConfirmScreen"
           component={ConfirmScreen}
           options={{ title: "Xác nhận yêu cầu" }}
+        />
+        <Stack.Screen
+          name="GroupScreen"
+          component={GroupScreen}
+          options={{ title: "Hội nhóm" }}
         />
       </Stack.Navigator>
   )

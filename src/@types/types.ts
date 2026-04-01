@@ -1,5 +1,8 @@
 "use client"
 
+import { RouteProp } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+
 // ✅ Stack navigation cho auth
 export type RootStackParamList = {
   Login: undefined;
@@ -59,6 +62,12 @@ export type RootStackParamList = {
   }
   FollowingListScreen: undefined // ✅ Following list screen
   ChatListScreen: undefined // ✅ Chat list screen
+  GroupScreen: undefined // ✅ Group screen
+  GroupDetail: { groupId: string; groupName: string }; // ✅ Group detail screen với groupId và groupName
+  ChatGroupScreen: {
+    groupId: string; // ID của nhóm để trò chuyện
+    groupName: string; // Tên nhóm để hiển thị trong tiêu đề
+  }
 } & ProfileStackParamList
 
 // ✅ Tab navigation cho main app
@@ -137,6 +146,7 @@ export type ProfileStackParamList = {
     address: string;
     timeSlot: string;
   };
+  GroupScreen: undefined;
 };
 
 export type LearningStackParamList = {
@@ -175,7 +185,7 @@ export interface PostItemProps {
   name: string
   content: string
   createdAt: any
-  likes: string[]
+  likes: number // ✅ Đã sửa: Thay đổi từ string[] sang number
   likedBy?: string[]
   caption?: string
   comments: Comment[] // ✅ sửa lại đúng kiểu
@@ -190,3 +200,8 @@ export interface HistoryItem {
   description: string; // Chi tiết hơn
   time: Date; // hoặc Date nếu đã convert
 }
+
+export type GroupDetailScreenProps = {
+  route: RouteProp<{ params: { groupId: string; groupName: string } }, "params">;
+  navigation: StackNavigationProp<any>;
+};

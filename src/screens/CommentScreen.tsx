@@ -13,6 +13,7 @@ import {
   Platform,
   Image,
   Alert,
+  Dimensions,
 } from "react-native"
 import firestore from "@react-native-firebase/firestore"
 import auth from "@react-native-firebase/auth"
@@ -26,7 +27,7 @@ type CommentScreenProps = NativeStackScreenProps<RootStackParamList, "CommentScr
 const CommentScreen: React.FC<CommentScreenProps> = ({ navigation, route }) => {
   const { postId, comments: initialComments } = route.params
   const [commentText, setCommentText] = useState("")
-  const [comments, setComments] = useState<Comment[]>(initialComments)
+  const [comments, setComments] = useState<Comment[]>(initialComments || [])
   const flatListRef = useRef<FlatList>(null)
 
   // Lấy danh sách bình luận realtime
@@ -35,14 +36,20 @@ const CommentScreen: React.FC<CommentScreenProps> = ({ navigation, route }) => {
       .collection("posts")
       .doc(postId)
       .onSnapshot((doc) => {
-        const data = doc.data()
-        if (Array.isArray(data?.comments)) {
-          const updated = data.comments.map((c: any) => ({
-            ...c,
-            createdAt: c.createdAt?.toDate ? c.createdAt.toDate() : new Date(c.createdAt),
-          }))
-          setComments(updated)
+        if (doc.exists()) {
+          const data = doc.data()
+          if (Array.isArray(data?.comments)) {
+            const updated = data.comments.map((c: any) => ({
+              ...c,
+              // Xử lý chuyển đổi Timestamp của Firestore sang Date object
+              createdAt: c.createdAt?.toDate ? c.createdAt.toDate() : new Date(c.createdAt),
+            }))
+            // Sắp xếp bình luận mới nhất ở dưới cùng
+            setComments(updated)
+          }
         }
+      }, (error) => {
+        console.error("Lỗi Snapshot bình luận:", error)
       })
     return () => unsubscribe()
   }, [postId])
@@ -53,38 +60,41 @@ const CommentScreen: React.FC<CommentScreenProps> = ({ navigation, route }) => {
     if (!user || !commentText.trim()) return
 
     try {
+      // Lấy thông tin user hiện tại từ Firestore để có avatar mới nhất
       const userDoc = await firestore().collection("users").doc(user.uid).get()
       const userData = userDoc.data()
 
       const userName = user.displayName || userData?.name || "Ẩn danh"
-      const userAvatar =
-        userData?.avatarURL && userData.avatarURL.startsWith("http")
-          ? `${userData.avatarURL}?t=${Date.now()}`
-          : `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=random`
+      
+      // Ưu tiên dùng avatarURL từ Firestore, nếu không có dùng UI-Avatars
+      const userAvatar = (userData?.avatarURL && userData.avatarURL.startsWith("http"))
+          ? userData.avatarURL
+          : `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=random&size=128`
 
       const newComment: Comment = {
-        id: Date.now().toString(),
+        id: `${Date.now()}-${user.uid}`, // ID duy nhất hơn
         userId: user.uid,
         userName,
         content: commentText.trim(),
-        createdAt: new Date(),
+        createdAt: new Date(), // Sẽ được Firestore convert thành Timestamp
         userAvatar,
       }
 
-      // Lưu lịch sử
+      // Lưu lịch sử hoạt động
       await addHistory({
         type: "comment",
         title: "Đã bình luận bài viết",
         description: `Bạn đã bình luận: "${commentText}"`,
       })
 
-      // Cập nhật Firestore
+      // Cập nhật mảng comments trong document Post
       await firestore().collection("posts").doc(postId).update({
         comments: firestore.FieldValue.arrayUnion(newComment),
       })
 
       setCommentText("")
-      flatListRef.current?.scrollToEnd({ animated: true })
+      // Cuộn xuống cuối sau khi gửi thành công
+      setTimeout(() => flatListRef.current?.scrollToEnd({ animated: true }), 500)
     } catch (error) {
       console.error("Lỗi khi thêm bình luận:", error)
       Alert.alert("Lỗi", "Không thể gửi bình luận. Vui lòng thử lại.")
@@ -93,60 +103,57 @@ const CommentScreen: React.FC<CommentScreenProps> = ({ navigation, route }) => {
 
   const formatTimeAgo = (timestamp: any): string => {
     if (!timestamp) return "vừa xong"
-    const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp)
+    const date = timestamp instanceof Date ? timestamp : new Date(timestamp)
     const now = new Date()
     const diff = (now.getTime() - date.getTime()) / 1000
+    
     if (diff < 60) return "vừa xong"
     if (diff < 3600) return `${Math.floor(diff / 60)} phút trước`
     if (diff < 86400) return `${Math.floor(diff / 3600)} giờ trước`
     return `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`
   }
 
-const renderComment = ({ item }: { item: Comment }) => {
-  const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(item.userName)}&background=random`
-  
-  // Giữ nguyên link, không nối ?t=Date.now()
-  const avatarUri = item.userAvatar && item.userAvatar.startsWith("http")
-    ? item.userAvatar
-    : fallbackAvatar
+  const renderComment = ({ item }: { item: Comment }) => {
+    // Logic fallback avatar nếu dữ liệu cũ không có userAvatar
+    const fallback = `https://ui-avatars.com/api/?name=${encodeURIComponent(item.userName || "U")}&background=random&size=128`
+    const finalAvatarUri = (item.userAvatar && typeof item.userAvatar === 'string' && item.userAvatar.startsWith("http")) 
+      ? item.userAvatar 
+      : fallback
 
-  return (
-    <View style={styles.commentItem}>
-      <Image
-        source={{ uri: avatarUri }}
-        style={styles.avatar}
-        onError={() => {
-          console.warn("Avatar bị lỗi:", avatarUri)
-        }}
-      />
-      <View style={styles.commentBubble}>
-        <View style={styles.commentHeader}>
-          <Text style={styles.username}>{item.userName}</Text>
-          <Text style={styles.timeAgo}>{formatTimeAgo(item.createdAt)}</Text>
+    return (
+      <View style={styles.commentItem}>
+        <Image
+          source={{ uri: finalAvatarUri }}
+          style={styles.avatar}
+          resizeMode="cover"
+        />
+        <View style={styles.commentBubble}>
+          <View style={styles.commentHeader}>
+            <Text style={styles.username}>{item.userName}</Text>
+            <Text style={styles.timeAgo}>{formatTimeAgo(item.createdAt)}</Text>
+          </View>
+          <Text style={styles.content}>{item.content}</Text>
         </View>
-        <Text style={styles.content}>{item.content}</Text>
       </View>
-    </View>
-  )
-}
-
+    )
+  }
 
   return (
     <KeyboardAvoidingView
       style={styles.container}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
-      keyboardVerticalOffset={80}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 80 : 0}
     >
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
           <Ionicons name="arrow-back" size={24} color="#fff" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Bình luận bài viết</Text>
-        <View style={{ width: 24 }} />
+        <Text style={styles.headerTitle}>Bình luận</Text>
+        <View style={{ width: 40 }} />
       </View>
 
-      {/* Bình luận */}
+      {/* Danh sách bình luận */}
       <FlatList
         ref={flatListRef}
         data={comments}
@@ -155,22 +162,25 @@ const renderComment = ({ item }: { item: Comment }) => {
         contentContainerStyle={styles.commentList}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
-          <Text style={styles.empty}>Hãy là người đầu tiên bình luận 🔋</Text>
+          <View style={styles.emptyContainer}>
+             <Ionicons name="chatbubbles-outline" size={50} color="#ccc" />
+             <Text style={styles.empty}>Hãy là người đầu tiên bình luận 🔋</Text>
+          </View>
         }
       />
 
-      {/* Input */}
+      {/* Ô nhập liệu */}
       <View style={styles.inputRow}>
         <TextInput
           placeholder="Viết bình luận..."
           placeholderTextColor="#999"
           value={commentText}
           onChangeText={setCommentText}
-          style={[styles.input, { color: "black" }]}
+          style={styles.input}
           multiline
         />
         <TouchableOpacity
-          style={[styles.sendBtn, !commentText.trim() && { opacity: 0.4 }]}
+          style={[styles.sendBtn, !commentText.trim() && { backgroundColor: '#ccc' }]}
           onPress={handleAddComment}
           disabled={!commentText.trim()}
         >
@@ -181,39 +191,78 @@ const renderComment = ({ item }: { item: Comment }) => {
   )
 }
 
-const green = "#4CAF50"
+const GREEN_COLOR = "#4CAF50"
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#fdfdfd" },
   header: {
-    backgroundColor: green,
+    backgroundColor: GREEN_COLOR,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     paddingHorizontal: 16,
-    paddingVertical: 14,
-    borderBottomWidth: 1,
-    borderBottomColor: "#e0e0e0",
+    paddingTop: Platform.OS === 'ios' ? 50 : 14,
+    paddingBottom: 14,
+    elevation: 4,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 2,
   },
+  backBtn: { padding: 4 },
   headerTitle: { color: "#fff", fontSize: 18, fontWeight: "bold" },
-  commentList: { padding: 16, paddingBottom: 80 },
-  commentItem: { flexDirection: "row", marginBottom: 12, alignItems: "flex-start" },
-  avatar: { width: 38, height: 38, borderRadius: 19, marginRight: 10, backgroundColor: "#ccc" },
-  commentBubble: { flex: 1, backgroundColor: "#e8f5e9", borderRadius: 12, padding: 10 },
-  commentHeader: { flexDirection: "row", justifyContent: "space-between", marginBottom: 4 },
-  username: { fontWeight: "600", color: "#2e7d32", fontSize: 14 },
-  timeAgo: { fontSize: 11, color: "#6b8e6e" },
-  content: { fontSize: 14, color: "#444", lineHeight: 20 },
-  empty: { textAlign: "center", color: "#999", marginTop: 20, fontSize: 14 },
+  commentList: { padding: 16, paddingBottom: 30 },
+  commentItem: { flexDirection: "row", marginBottom: 16, alignItems: "flex-start" },
+  avatar: { 
+    width: 40, 
+    height: 40, 
+    borderRadius: 20, 
+    marginRight: 10, 
+    backgroundColor: "#eee",
+    borderWidth: 0.5,
+    borderColor: '#ddd',
+    overflow: 'hidden' // Quan trọng cho Android
+  },
+  commentBubble: { 
+    flex: 1, 
+    backgroundColor: "#f0f2f5", 
+    borderRadius: 15, 
+    paddingHorizontal: 12, 
+    paddingVertical: 8 
+  },
+  commentHeader: { flexDirection: "row", justifyContent: "space-between", marginBottom: 2 },
+  username: { fontWeight: "bold", color: "#333", fontSize: 13 },
+  timeAgo: { fontSize: 10, color: "#888" },
+  content: { fontSize: 14, color: "#333", lineHeight: 20 },
+  emptyContainer: { alignItems: 'center', marginTop: 50 },
+  empty: { textAlign: "center", color: "#999", marginTop: 10, fontSize: 14 },
   inputRow: {
     flexDirection: "row",
-    padding: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     borderTopWidth: 1,
     borderColor: "#eee",
     backgroundColor: "#fff",
-    alignItems: "center",
+    alignItems: "flex-end", // Hỗ trợ TextInput multiline phát triển lên trên
   },
-  input: { flex: 1, backgroundColor: "#f1f1f1", padding: 12, borderRadius: 25, fontSize: 14, maxHeight: 100 },
-  sendBtn: { backgroundColor: green, marginLeft: 8, padding: 12, borderRadius: 25, justifyContent: "center", alignItems: "center" },
+  input: { 
+    flex: 1, 
+    backgroundColor: "#f1f1f1", 
+    paddingHorizontal: 15, 
+    paddingVertical: 8, 
+    borderRadius: 20, 
+    fontSize: 14, 
+    maxHeight: 100,
+    color: "#000" 
+  },
+  sendBtn: { 
+    backgroundColor: GREEN_COLOR, 
+    marginLeft: 8, 
+    width: 40, 
+    height: 40, 
+    borderRadius: 20, 
+    justifyContent: "center", 
+    alignItems: "center" 
+  },
 })
 
-export default CommentScreen
+export default CommentScreen;
