@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Nếu người dùng đã đăng nhập, chuyển thẳng vào trang main
     auth.onAuthStateChanged(user => {
         if (user) {
-            window.location.href = 'main.html';
+            window.location.href = 'index.html';
         }
     });
 

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Quản lý Thu gom Pin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --secondary: #3b82f6;
+            --bg-color: #f3f4f6;
+            --surface: #ffffff;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --warning: #f59e0b;
+            --warning-hover: #d97706;
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Loder */
+        #app-loader {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: var(--bg-color);
+            flex-direction: column;
+            gap: 1rem;
+            color: var(--primary);
+        }
+
+        /* Layout Container */
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        @media (min-width: 768px) {
+            .app-layout {
+                flex-direction: row;
+            }
+        }
+
+        /* Sidebar Navigation */
+        #main-nav {
+            background-color: var(--surface);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: row;
+            overflow-x: auto;
+            padding: 0.5rem;
+            box-shadow: var(--shadow-sm);
+            z-index: 10;
+        }
+
+        @media (min-width: 768px) {
+            #main-nav {
+                flex-direction: column;
+                width: 260px;
+                min-width: 260px;
+                padding: 1.5rem 1rem;
+                position: fixed;
+                height: 100vh;
+            }
+        }
+
+        #main-nav .brand {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            #main-nav .brand {
+                display: block;
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: var(--primary);
+                margin-bottom: 2rem;
+                padding: 0 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
+        }
+
+        #main-nav button {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.75rem 1rem;
+            margin: 0.25rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        @media (min-width: 768px) {
+            #main-nav button {
+                margin: 0.25rem 0;
+            }
+        }
+
+        #main-nav button:hover {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        #main-nav button.active {
+            background-color: #ecfdf5;
+            /* emerald-50 */
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Main Content Area */
+        .content-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (min-width: 768px) {
+            .content-wrapper {
+                margin-left: 260px;
+            }
+        }
+
+        /* Top Header */
+        header.topbar {
+            background-color: var(--surface);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        header.topbar h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        #logout-btn {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        #logout-btn:hover {
+            background-color: var(--bg-color);
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        /* Main Body */
+        main {
+            padding: 1.5rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .admin-section {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Typography & Headings */
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Buttons in content */
+        .btn-primary,
+        .btn-danger,
+        .action-button {
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 1px 2px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: var(--danger-hover);
+        }
+
+        .action-button {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .action-button:hover {
+            background-color: var(--warning-hover);
+        }
+
+        .btn-toggle-status {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-toggle-status:hover {
+            background-color: #2563eb;
+        }
+
+        /* Tables */
+        .table-container {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th,
+        td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f9fafb;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            font-size: 0.875rem;
+            color: var(--text-main);
+        }
+
+        tbody tr {
+            transition: background-color 0.15s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f9fafb;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        td button {
+            margin-right: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(17, 24, 39, 0.5);
+            backdrop-filter: blur(4px);
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background-color: var(--surface);
+            margin: 2rem auto;
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            animation: modalFadeIn 0.3s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .close-button {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.5rem;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            font-weight: normal;
+            line-height: 1;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-button:hover {
+            color: var(--danger);
+        }
+
+        .modal h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        /* Forms */
+        form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        form input,
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 0.625rem 0.875rem;
+            margin-bottom: 1.25rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.875rem;
+            background-color: #f9fafb;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        form input:focus,
+        form select:focus,
+        form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: var(--surface);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        form p {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        form p strong {
+            color: var(--text-main);
+        }
+
+        form button[type="submit"] {
+            width: 100%;
+            padding: 0.75rem;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Script.js overrides for table generation */
+        /* Khi JS tạo div bọc chứa button add, ta cũng cần style lại nó nếu cần, nhưng CSS H2 flex đã bao gồm */
+    </style>
+</head>
+
+<body>
+    <div id="app-loader">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="animation: spin 1s linear infinite;">
+            <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+        </svg>
+        <h2 style="font-size: 1.2rem; font-weight: 500;">Đang kiểm tra đăng nhập...</h2>
+        <style>
+            @keyframes spin {
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+        </style>
+    </div>
+
+    <div id="app-content" class="app-layout" style="display: none;">
+
+        <!-- Sidebar Navigation -->
+        <nav id="main-nav">
+            <div class="brand">Admin Panel</div>
+            <button data-section="collection-section" class="active">Quản lý Thu gom</button>
+            <button data-section="locations-section">Quản lý Địa điểm</button>
+            <button data-section="gifts-section">Xử lý Đổi quà</button>
+            <button data-section="posts-section">Quản lý Bài viết</button>
+            <button data-section="users-section">Quản lý Tài khoản</button>
+        </nav>
+
+        <!-- Main Workspace -->
+        <div class="content-wrapper">
+            <header class="topbar">
+                <h1>Hệ Thống Quản Trị Tái Chế Pin</h1>
+                <button id="logout-btn">Đăng xuất</button>
+            </header>
+
+            <main>
+                <!-- Quản lý Thu gom -->
+                <section id="collection-section" class="container admin-section active"></section>
+
+                <!-- Quản lý Địa điểm -->
+                <section id="locations-section" class="container admin-section"></section>
+
+                <!-- Quản lý Đổi quà -->
+                <section id="gifts-section" class="container admin-section"></section>
+
+                <!-- Quản lý Bài viết -->
+                <section id="posts-section" class="container admin-section"></section>
+
+                <!-- Quản lý Tài khoản -->
+                <section id="users-section" class="container admin-section"></section>
+            </main>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- CÁC MODAL CHO CÁC CHỨC NĂNG -->
+        <!-- ======================================================= -->
+
+        <!-- Modal Sửa Yêu cầu Thu gom -->
+        <div id="request-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h2 id="request-modal-title">Chỉnh sửa yêu cầu thu gom</h2>
+                <form id="request-form">
+                    <input type="hidden" id="request-key">
+                    <input type="hidden" id="request-user-id">
+
+                    <label for="request-status">Trạng thái:</label>
+                    <select id="request-status" required>
+                        <option value="pending">Chờ xử lý</option>
+                        <option value="approved">Đã duyệt</option>
+                        <option value="completed">Đã hoàn thành</option>
+                        <option value="rejected">Từ chối</option>
+                    </select>
+
+                    <label for="request-pincount">Số lượng pin (ước tính):</label>
+                    <input type="number" id="request-pincount" placeholder="Ví dụ: 10">
+
+                    <label for="request-notes">Ghi chú cho người dùng (nếu có):</label>
+                    <textarea id="request-notes" rows="3"
+                        placeholder="Ví dụ: Shipper sẽ liên hệ bạn trong hôm nay."></textarea>
+
+                    <button type="submit" class="btn-primary">Lưu thay đổi</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Xét duyệt Đổi quà -->
+        <div id="gift-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h2 id="gift-modal-title">Xét duyệt yêu cầu đổi quà</h2>
+                <form id="gift-form">
+                    <input type="hidden" id="gift-key">
+                    <input type="hidden" id="gift-user-id">
+
+                    <div
+                        style="background: #f9fafb; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.25rem; border: 1px solid #e5e7eb;">
+                        <p style="margin-bottom: 0.5rem; margin-top: 0;"><strong>Người dùng:</strong> <span
+                                id="gift-user-name"></span></p>
+                        <p style="margin-bottom: 0;"><strong>Phần quà:</strong> <span id="gift-reward-name"></span></p>
+                    </div>
+
+                    <label for="gift-status">Trạng thái xét duyệt:</label>
+                    <select id="gift-status" required>
+                        <option value="pending">Chờ xử lý</option>
+                        <option value="approved">Chấp thuận</option>
+                        <option value="rejected">Từ chối</option>
+                    </select>
+
+                    <label for="gift-notes">Ghi chú cho người dùng (nếu có):</label>
+                    <textarea id="gift-notes" rows="3"
+                        placeholder="Ví dụ: Quà của bạn sẽ được gửi trong 3 ngày tới."></textarea>
+
+                    <button type="submit" class="btn-primary">Lưu xét duyệt</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Thêm/Sửa Địa điểm -->
+        <div id="location-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h2 id="location-modal-title">Thêm địa điểm mới</h2>
+                <form id="location-form">
+                    <input type="hidden" id="location-key">
+
+                    <label for="location-name">Tên địa điểm:</label>
+                    <input type="text" id="location-name" placeholder="Ví dụ: UBND Phường Nhiêu Lộc" required>
+
+                    <label for="location-address">Địa chỉ:</label>
+                    <textarea id="location-address" rows="2"
+                        placeholder="Ví dụ: 82 Bà Huyện Thanh Quan, P.9, Quận 3, TP.HCM" required></textarea>
+
+                    <label for="location-hours">Giờ hoạt động:</label>
+                    <input type="text" id="location-hours" placeholder="Ví dụ: 8:00 - 17:00 hoặc 'Chưa xác định'">
+
+                    <label for="location-phone">Số điện thoại:</label>
+                    <input type="text" id="location-phone" placeholder="Ví dụ: 028 3931 6130 hoặc 'Chưa xác định'">
+
+                    <label for="location-info">Thông tin thêm:</label>
+                    <textarea id="location-info" rows="3"
+                        placeholder="Ví dụ: Nhận pin vào các ngày trong tuần..."></textarea>
+
+                    <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem;">
+                        <div style="flex: 1;">
+                            <label for="location-lat">Vĩ độ (Latitude):</label>
+                            <input type="number" step="any" id="location-lat" placeholder="Ví dụ: 10.78169"
+                                style="margin-bottom: 0;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="location-lng">Kinh độ (Longitude):</label>
+                            <input type="number" step="any" id="location-lng" placeholder="Ví dụ: 106.68211"
+                                style="margin-bottom: 0;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="margin-top: 1.5rem;">Lưu địa điểm</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Thêm/Sửa Bài viết -->
+        <div id="post-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h2 id="post-modal-title">Thêm bài viết mới</h2>
+                <form id="post-form">
+                    <input type="hidden" id="post-key">
+
+                    <label for="post-caption">Nội dung bài viết:</label>
+                    <textarea id="post-caption" rows="5" placeholder="Nhập nội dung chia sẻ..." required></textarea>
+
+                    <button type="submit" class="btn-primary">Lưu bài viết</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script>
+        // Override DOM elements creation to wrap tables in .table-container for better styling
+        // We will monkey-patch the innerHTML assignment of section elements if needed
+        // Since script.js assigns innerHTML directly to sections, we can add a small observer 
+        // to wrap tables when they are added, or just let them be styled globally
+
+        // Let's use a MutationObserver to wrap <table> in <div class="table-container"> dynamically
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new MutationObserver(mutations => {
+                mutations.forEach(mutation => {
+                    mutation.addedNodes.forEach(node => {
+                        if (node.tagName === 'TABLE') {
+                            if (!node.parentNode.classList.contains('table-container')) {
+                                const wrapper = document.createElement('div');
+                                wrapper.className = 'table-container';
+                                node.parentNode.insertBefore(wrapper, node);
+                                wrapper.appendChild(node);
+                            }
+                        } else if (node.nodeType === 1) {
+                            // find tables inside newly added node
+                            const tables = node.querySelectorAll('table');
+                            tables.forEach(table => {
+                                if (!table.parentNode.classList.contains('table-container')) {
+                                    const wrapper = document.createElement('div');
+                                    wrapper.className = 'table-container';
+                                    table.parentNode.insertBefore(wrapper, table);
+                                    wrapper.appendChild(table);
+                                }
+                            });
+                        }
+                    });
+                });
+            });
+
+            document.querySelectorAll('.admin-section').forEach(section => {
+                observer.observe(section, { childList: true, subtree: true });
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -174,7 +174,7 @@ Câu hỏi: ${input}
         "X-Title": "PinSwap",
       },
       body: JSON.stringify({
-        model: "openai/gpt-3.5-turbo",
+        model: "google/gemini-2.0-flash-001",
         messages: [
           {
             role: "system",

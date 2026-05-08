@@ -1,0 +1,204 @@
+﻿@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1180px) {
+    .sidebar-toggle {
+        display: grid;
+    }
+
+    .app-shell:not(.sidebar-open) .sidebar {
+        width: var(--sidebar-mini);
+    }
+
+    .app-shell:not(.sidebar-open) .main-shell {
+        margin-left: var(--sidebar-mini);
+    }
+
+    .app-shell:not(.sidebar-open) .brand-copy,
+    .app-shell:not(.sidebar-open) .sidebar-label,
+    .app-shell:not(.sidebar-open) .nav-text,
+    .app-shell:not(.sidebar-open) .role-text,
+    .app-shell:not(.sidebar-open) .sidebar-footer {
+        display: none;
+    }
+
+    .app-shell:not(.sidebar-open) .brand {
+        justify-content: center;
+        padding-inline: 0;
+    }
+
+    .app-shell:not(.sidebar-open) .role-switch {
+        background: transparent;
+        border-color: transparent;
+    }
+
+    .app-shell:not(.sidebar-open) .role-button,
+    .app-shell:not(.sidebar-open) .nav-button {
+        justify-content: center;
+        padding-inline: 0;
+    }
+
+    .grid-4,
+    .management-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .join-panel {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .topbar {
+        padding-inline: 18px;
+    }
+
+    .search-box {
+        display: none;
+    }
+
+    .workspace-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-actions {
+        justify-content: flex-start;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4,
+    .management-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .member-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        align-items: start;
+    }
+}
+
+@media (max-width: 760px) {
+    .sidebar {
+        width: min(86vw, var(--sidebar-width));
+        transform: translateX(-102%);
+        box-shadow: none;
+    }
+
+    .app-shell.sidebar-open .sidebar {
+        transform: translateX(0);
+        box-shadow: var(--shadow-md);
+    }
+
+    .app-shell.sidebar-open .sidebar-overlay {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .main-shell,
+    .app-shell:not(.sidebar-open) .main-shell {
+        margin-left: 0;
+    }
+
+    .app-shell:not(.sidebar-open) .sidebar {
+        width: min(86vw, var(--sidebar-width));
+    }
+
+    .app-shell:not(.sidebar-open) .brand-copy,
+    .app-shell:not(.sidebar-open) .sidebar-label,
+    .app-shell:not(.sidebar-open) .nav-text,
+    .app-shell:not(.sidebar-open) .role-text,
+    .app-shell:not(.sidebar-open) .sidebar-footer {
+        display: block;
+    }
+
+    .app-shell:not(.sidebar-open) .brand {
+        justify-content: flex-start;
+        padding: 16px 18px;
+    }
+
+    .app-shell:not(.sidebar-open) .role-switch {
+        background: var(--bg-soft);
+        border-color: var(--line);
+    }
+
+    .app-shell:not(.sidebar-open) .role-button,
+    .app-shell:not(.sidebar-open) .nav-button {
+        justify-content: flex-start;
+        padding-inline: 10px;
+    }
+
+    .content {
+        padding: 18px;
+    }
+
+    .topbar {
+        height: 64px;
+    }
+
+    .profile-pill span {
+        display: none;
+    }
+
+    .workspace-hero {
+        padding: 18px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .organization-card {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .organization-card .btn {
+        grid-column: 1 / -1;
+    }
+
+    .timeline-item {
+        grid-template-columns: 36px minmax(0, 1fr);
+    }
+
+    .timeline-time {
+        grid-column: 2;
+    }
+}
+

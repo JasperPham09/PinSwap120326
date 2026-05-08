@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PinSwap – Trang Chủ</title>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     GOOGLE FONTS: Be Vietnam Pro (body) + Baloo 2 (headings)
+     ══════════════════════════════════════════════════════════════ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Baloo+2:wght@700;800&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ═══════════════════════════════════════════════════════════════
+   RESET & ROOT VARIABLES
+   ══════════════════════════════════════════════════════════════ */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            /* Palette màu xanh lá chủ đạo */
+            --green: #16a34a;
+            /* Xanh lá chính */
+            --green-dark: #14532d;
+            /* Xanh đậm cho header/footer */
+            --green-mid: #15803d;
+            /* Xanh trung bình cho hover */
+            --green-light: #dcfce7;
+            /* Xanh nhạt cho background */
+            --green-xlight: #f0fdf4;
+            /* Xanh cực nhạt */
+            --accent: #22c55e;
+            /* Xanh sáng cho CTA */
+
+            /* Màu text & borders */
+            --text: #1f2937;
+            /* Text chính (xám đậm) */
+            --muted: #6b7280;
+            /* Text phụ (xám nhạt) */
+            --border: #d1fae5;
+            /* Border nhạt */
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: var(--text);
+            background: #fff;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+   TOP BAR (thanh thông báo trên cùng)
+   ══════════════════════════════════════════════════════════════ */
+        .topbar {
+            background: var(--green-dark);
+            color: #fff;
+            font-size: .75rem;
+            padding: .4rem 0;
+            text-align: center;
+            letter-spacing: .03em;
+        }
+
+        .topbar span {
+            opacity: .8;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+   HEADER (logo, search, login, cart)
+   ══════════════════════════════════════════════════════════════ */
+        header {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            /* Dính ở top khi scroll */
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px #16a34a0d;
+        }
+
+        .header-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: .75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* ── Logo ── */
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px #16a34a33;
+        }
+
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .logo-text {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            line-height: 1;
+            letter-spacing: -.01em;
+        }
+
+        .logo-text small {
+            display: block;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: .62rem;
+            font-weight: 600;
+            color: var(--green);
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            margin-top: 1px;
+        }
+
+        /* ── Search Bar ── */
+        .search-wrap {
+            flex: 1;
+            max-width: 480px;
+            display: flex;
+            align-items: center;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            background: var(--green-xlight);
+            overflow: hidden;
+            transition: border .15s, box-shadow .15s;
+        }
+
+        .search-wrap:focus-within {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px #bbf7d033;
+            /* Ring effect khi focus */
+        }
+
+        .search-wrap input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: .6rem 1rem;
+            font-size: .88rem;
+            font-family: inherit;
+            outline: none;
+            color: var(--text);
+        }
+
+        .search-wrap input::placeholder {
+            color: #9ca3af;
+        }
+
+        .search-btn {
+            background: var(--green);
+            border: none;
+            padding: .6rem .9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .15s;
+        }
+
+        .search-btn:hover {
+            background: var(--green-mid);
+        }
+
+        .search-btn svg {
+            width: 17px;
+            height: 17px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ── Header Actions (Login + Cart) ── */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        .btn-login {
+            border: 1.5px solid var(--border);
+            background: #fff;
+            color: var(--green);
+            border-radius: 10px;
+            padding: .45rem .9rem;
+            font-size: .82rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all .15s;
+        }
+
+        .btn-login:hover {
+            background: var(--green-xlight);
+            border-color: var(--green);
+        }
+
+        .btn-cart {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            background: var(--green-xlight);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all .15s;
+        }
+
+        .btn-cart:hover {
+            background: var(--green-light);
+            border-color: var(--green);
+        }
+
+        .btn-cart svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--green);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 16px;
+            height: 16px;
+            background: var(--green);
+            border-radius: 50%;
+            font-size: .6rem;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+   NAVIGATION BAR (dropdown category + nav links)
+   ══════════════════════════════════════════════════════════════ */
+        nav {
+            background: var(--green);
+            position: relative;
+            z-index: 99;
+        }
+
+        .nav-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            align-items: stretch;
+        }
+
+        /* ── Category Dropdown Button ── */
+        .cat-btn {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            background: #15803d;
+            border: none;
+            color: #fff;
+            padding: .75rem 1.25rem;
+            font-size: .85rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background .15s;
+        }
+
+        .cat-btn:hover,
+        .cat-btn.open {
+            background: #166534;
+        }
+
+        .cat-btn svg {
+            width: 16px;
+            height: 16px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .cat-chevron {
+            width: 14px;
+            height: 14px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform .2s;
+        }
+
+        .cat-btn.open .cat-chevron {
+            transform: rotate(180deg);
+            /* Xoay chevron khi mở */
+        }
+
+        /* ── Dropdown Menu ── */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 0 0 16px 16px;
+            min-width: 260px;
+            box-shadow: 0 16px 40px #16a34a18;
+            display: none;
+            /* Ẩn mặc định */
+            z-index: 200;
+        }
+
+        .dropdown.show {
+            display: block;
+            animation: dropIn .18s ease;
+        }
+
+        @keyframes dropIn {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: .7rem 1.25rem;
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            border-bottom: 1px solid #f3f4f6;
+            transition: background .12s, color .12s;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+            border-radius: 0 0 16px 16px;
+        }
+
+        .dropdown-item:hover {
+            background: var(--green-xlight);
+            color: var(--green);
+        }
+
+        .dropdown-item svg {
+            width: 13px;
+            height: 13px;
+            stroke: var(--muted);
+            fill: none;
+            stroke-width: 2;
+            flex-shrink: 0;
+        }
+
+        .dropdown-item:hover svg {
+            stroke: var(--green);
+        }
+
+        /* ── Nav Links ── */
+        .nav-links {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: .75rem 1rem;
+            font-size: .84rem;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background .12s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: #15803d;
+            border-bottom-color: #86efac;
+        }
+
+        .nav-link.active {
+            border-bottom-color: #fff;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+   HERO BANNER (phần banner chính với gradient xanh)
+   ══════════════════════════════════════════════════════════════ */
+        .hero {
+            background: linear-gradient(135deg, #14532d 0%, #166534 40%, #15803d 100%);
+            overflow: hidden;
+            position: relative;
+            min-height: 420px;
+            display: flex;
+            align-items: stretch;
+        }
+
+        /* Pattern overlay */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2322c55e' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── Hero Left (text content) ── */
+        .hero-left {}
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            background: #22c55e22;
+            border: 1px solid #22c55e44;
+            border-radius: 99px;
+            padding: .3rem .8rem;
+            font-size: .75rem;
+            font-weight: 700;
+            color: #86efac;
+            margin-bottom: 1rem;
+        }
+
+        .hero-tag svg {
+            width: 13px;
+            height: 13px;
+            stroke: #86efac;
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .hero-title {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: .6rem;
+        }
+
+        .hero-title em {
+            color: #86efac;
+            font-style: normal;
+        }
+
+        .hero-sub {
+            font-size: .9rem;
+            color: #bbf7d0;
+            line-height: 1.65;
+            margin-bottom: 1.75rem;
+            max-width: 440px;
+        }
+
+        .hero-bullets {
+            display: flex;
+            flex-direction: column;
+            gap: .45rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-bullet {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            font-size: .82rem;
+            color: #d1fae5;
+            font-weight: 500;
+        }
+
+        .hero-bullet svg {
+            width: 15px;
+            height: 15px;
+            stroke: #4ade80;
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: .75rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero-primary {
+            background: #22c55e;
+            color: #14532d;
+            border: none;
+            border-radius: 12px;
+            padding: .8rem 1.6rem;
+            font-size: .92rem;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: .45rem;
+            transition: all .15s;
+            box-shadow: 0 6px 20px #22c55e44;
+        }
+
+        .btn-hero-primary:hover {
+            background: #4ade80;
+            transform: translateY(-1px);
+        }
+
+        .btn-hero-primary svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .btn-hero-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #ffffff44;
+            border-radius: 12px;
+            padding: .78rem 1.4rem;
+            font-size: .9rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            transition: all .15s;
+        }
+
+        .btn-hero-secondary:hover {
+            border-color: #fff;
+            background: #ffffff11;
+        }
+
+        /* ── Hero Right (stat cards + notice) ── */
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        .stat-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .75rem;
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .stat-card {
+            background: #ffffff0d;
+            border: 1px solid #ffffff1a;
+            border-radius: 16px;
+            padding: 1.1rem;
+            backdrop-filter: blur(8px);
+            /* Glassmorphism effect */
+        }
+
+        .stat-card.highlight {
+            background: #22c55e22;
+            border-color: #22c55e44;
+        }
+
+        .stat-num {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .stat-num em {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 1rem;
+            font-style: normal;
+            color: #86efac;
+            margin-left: 2px;
+        }
+
+        .stat-desc {
+            font-size: .72rem;
+            color: #86efac;
+            font-weight: 600;
+            margin-top: .3rem;
+            line-height: 1.3;
+        }
+
+        .stat-icon {
+            width: 30px;
+            height: 30px;
+            background: #ffffff11;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: .5rem;
+        }
+
+        .stat-icon svg {
+            width: 16px;
+            height: 16px;
+            stroke: #4ade80;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .hero-notice {
+            width: 100%;
+            max-width: 360px;
+            background: #14532d;
+            border: 1px solid #22c55e33;
+            border-radius: 14px;
+            padding: .9rem 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+        }
+
+        .notice-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #22c55e;
+            flex-shrink: 0;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .3
+            }
+        }
+
+        .notice-text {
+            font-size: .78rem;
+            color: #d1fae5;
+            line-height: 1.4;
+        }
+
+        .notice-text strong {
+            color: #86efac;
+        }
+
+        /* ── Hero Slider Dots ── */
+        .hero-dots {
+            position: absolute;
+            bottom: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: .4rem;
+        }
+
+        .hero-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ffffff44;
+            cursor: pointer;
+            transition: all .15s;
+        }
+
+        .hero-dot.active {
+            background: #fff;
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+   VALUES SECTION (6 giá trị cốt lõi)
+   ══════════════════════════════════════════════════════════════ */
+        .values {
+            padding: 3.5rem 1.5rem;
+        }
+
+        .values-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        /* Section title pattern chung (dùng lại nhiều lần) */
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            margin-bottom: .4rem;
+        }
+
+        .section-title h2 em {
+            color: var(--green);
+            font-style: normal;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            font-size: .88rem;
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1.25rem;
+        }
+
+        .value-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            border-radius: 18px;
+            border: 1.5px solid var(--border);
+            background: var(--green-xlight);
+            cursor: pointer;
+            transition: all .2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Gradient overlay khi hover */
+        .value-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--green), var(--accent));
+            opacity: 0;
+            transition: opacity .2s;
+        }
+
+        .value-card:hover {
+            border-color: var(--green);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px #16a34a18;
+        }
+
+        .value-card:hover::before {
+            opacity: .05;
+        }
+
+        .value-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--green-light), var(--border));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: .9rem;
+            border: 2px solid var(--border);
+            transition: all .2s;
+        }
+
+        .value-card:hover .value-icon {
+            background: linear-gradient(135deg, var(--green-light), #bbf7d0);
+            border-color: var(--green);
+            box-shadow: 0 4px 16px #16a34a22;
+        }
+
+        .value-icon svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--green);
+            fill: none;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .value-label {
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            line-height: 1.35;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+   FEATURES STRIP (4 feature highlights)
+   ══════════════════════════════════════════════════════════════ */
+        .features-strip {
+            background: linear-gradient(90deg, #14532d, #16a34a, #15803d);
+            padding: 1.5rem;
+            overflow: hidden;
+        }
+
+        .features-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feat {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+
+        .feat-icon {
+            width: 40px;
+            height: 40px;
+            background: #ffffff15;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feat-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .feat-text strong {
+            display: block;
+            color: #fff;
+            font-size: .82rem;
+            font-weight: 700;
+        }
+
+        .feat-text span {
+            color: #86efac;
+            font-size: .72rem;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+   CATEGORIES SECTION (4 loại pin phổ biến)
+   ══════════════════════════════════════════════════════════════ */
+        .categories {
+            padding: 3rem 1.5rem;
+            background: var(--green-xlight);
+        }
+
+        .cats-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .cats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+
+        .cat-card {
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all .2s;
+            display: flex;
+            flex-direction: column;
+            gap: .75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Underline hiệu ứng khi hover */
+        .cat-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--green), var(--accent));
+            transform: scaleX(0);
+            transition: transform .2s;
+        }
+
+        .cat-card:hover {
+            border-color: var(--green);
+            box-shadow: 0 8px 28px #16a34a14;
+            transform: translateY(-2px);
+        }
+
+        .cat-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .cat-card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--green-xlight);
+            border: 1.5px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cat-card-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--green);
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .cat-card h3 {
+            font-size: .92rem;
+            font-weight: 800;
+            color: var(--green-dark);
+        }
+
+        .cat-card p {
+            font-size: .78rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .cat-count {
+            font-size: .72rem;
+            font-weight: 700;
+            color: var(--green);
+            background: var(--green-light);
+            border-radius: 99px;
+            padding: .2rem .6rem;
+            align-self: flex-start;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+   HOW IT WORKS (quy trình 4 bước)
+   ══════════════════════════════════════════════════════════════ */
+        .how {
+            padding: 3.5rem 1.5rem;
+            background: #fff;
+        }
+
+        .how-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+            position: relative;
+        }
+
+        /* Đường nối giữa các bước (dashed line) */
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 32px;
+            left: calc(12.5% + 1rem);
+            right: calc(12.5% + 1rem);
+            height: 2px;
+            background: repeating-linear-gradient(90deg, var(--green) 0, var(--green) 6px, transparent 6px, transparent 14px);
+            z-index: 0;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-num {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--green);
+            color: #fff;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 16px #16a34a33;
+            transition: all .2s;
+        }
+
+        .step:hover .step-num {
+            background: var(--green-dark);
+            transform: scale(1.1);
+        }
+
+        .step h4 {
+            font-size: .88rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            margin-bottom: .4rem;
+        }
+
+        .step p {
+            font-size: .75rem;
+            color: var(--muted);
+            line-height: 1.5;
+            max-width: 160px;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+   IMPACT STORY (câu chuyện tác động thật với ảnh)
+   ══════════════════════════════════════════════════════════════ */
+        .story {
+            padding: 4rem 1.5rem;
+            background: var(--green-xlight);
+        }
+
+        .story-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .story-img-wrap {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px #16a34a22;
+        }
+
+        .story-img-wrap img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .story-badge {
+            position: absolute;
+            bottom: 1.25rem;
+            left: 1.25rem;
+            background: #fff;
+            border-radius: 14px;
+            padding: .75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            box-shadow: 0 8px 24px #0003;
+        }
+
+        .story-badge-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--green);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .story-badge-icon svg {
+            width: 18px;
+            height: 18px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .story-badge-text strong {
+            display: block;
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--text);
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+
+        .story-badge-text span {
+            font-size: .72rem;
+            color: var(--muted);
+        }
+
+        .story-content .section-label {
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--green);
+            margin-bottom: .75rem;
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+        }
+
+        .story-content .section-label::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--green);
+            border-radius: 2px;
+        }
+
+        .story-content h2 {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+
+        .story-content h2 em {
+            color: var(--green);
+            font-style: normal;
+        }
+
+        .story-quote {
+            border-left: 3px solid var(--green);
+            padding: .75rem 1rem;
+            background: #fff;
+            border-radius: 0 12px 12px 0;
+            margin: 1.25rem 0;
+            font-size: .9rem;
+            line-height: 1.7;
+            color: var(--text);
+            font-style: italic;
+        }
+
+        .story-quote cite {
+            display: block;
+            margin-top: .5rem;
+            font-style: normal;
+            font-weight: 700;
+            font-size: .8rem;
+            color: var(--green);
+        }
+
+        .story-content p {
+            font-size: .9rem;
+            line-height: 1.7;
+            color: #374151;
+            margin-bottom: .75rem;
+        }
+
+        .story-impact-row {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .story-impact-item {
+            text-align: center;
+            flex: 1;
+            background: #fff;
+            border-radius: 14px;
+            padding: 1rem;
+            box-shadow: 0 2px 12px #16a34a11;
+        }
+
+        .story-impact-item .num {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--green);
+            line-height: 1;
+        }
+
+        .story-impact-item .lbl {
+            font-size: .72rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-top: .25rem;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+   PARTNERS (đối tác tin dùng)
+   ══════════════════════════════════════════════════════════════ */
+        .partners {
+            padding: 3.5rem 1.5rem;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .partners-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .partners .section-title {
+            margin-bottom: 2.5rem;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.25rem;
+        }
+
+        .partner-card {
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 1.25rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .6rem;
+            transition: all .2s;
+            cursor: default;
+        }
+
+        .partner-card:hover {
+            border-color: var(--green);
+            box-shadow: 0 4px 20px #16a34a14;
+            transform: translateY(-2px);
+        }
+
+        .partner-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .partner-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .partner-name {
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--text);
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .partner-type {
+            font-size: .7rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+   TESTIMONIALS (review từ người dùng)
+   ══════════════════════════════════════════════════════════════ */
+        .testimonials {
+            padding: 4rem 1.5rem;
+            background: var(--green-xlight);
+        }
+
+        .testimonials-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .testimonials .section-title {
+            margin-bottom: 2.5rem;
+        }
+
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .testi-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px #16a34a0d;
+            border: 1px solid var(--border);
+            transition: transform .2s, box-shadow .2s;
+            position: relative;
+        }
+
+        .testi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px #16a34a18;
+        }
+
+        .testi-quote-icon {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            opacity: .08;
+        }
+
+        .testi-quote-icon svg {
+            width: 36px;
+            height: 36px;
+            fill: var(--green);
+        }
+
+        .testi-stars {
+            display: flex;
+            gap: .2rem;
+            margin-bottom: .75rem;
+        }
+
+        .testi-stars span {
+            color: #f59e0b;
+            font-size: .95rem;
+        }
+
+        .testi-text {
+            font-size: .87rem;
+            line-height: 1.7;
+            color: #374151;
+            margin-bottom: 1.25rem;
+            font-style: italic;
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+
+        .testi-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .testi-info strong {
+            display: block;
+            font-size: .85rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .testi-info span {
+            font-size: .75rem;
+            color: var(--muted);
+        }
+
+        .testi-tag {
+            display: inline-block;
+            background: var(--green-light);
+            color: var(--green);
+            border-radius: 99px;
+            font-size: .68rem;
+            font-weight: 700;
+            padding: .15rem .55rem;
+            margin-top: .2rem;
+        }
+
+        .testi-more-wrap {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .btn-testi-more {
+            background: transparent;
+            border: 2px solid var(--green);
+            color: var(--green);
+            border-radius: 12px;
+            padding: .65rem 1.6rem;
+            font-size: .88rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all .15s;
+        }
+
+        .btn-testi-more:hover {
+            background: var(--green);
+            color: #fff;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+   AI DETECTION (tính năng AI nhận diện pin)
+   ══════════════════════════════════════════════════════════════ */
+        .ai-detect {
+            padding: 4rem 1.5rem;
+            background: linear-gradient(135deg, #14532d 0%, #1a6b38 50%, #166534 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-detect::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 400px;
+            height: 400px;
+            background: #22c55e08;
+            border-radius: 50%;
+        }
+
+        .ai-detect-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ai-detect-info .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            background: #22c55e22;
+            border: 1px solid #22c55e44;
+            border-radius: 99px;
+            padding: .3rem .8rem;
+            font-size: .75rem;
+            font-weight: 700;
+            color: #86efac;
+            margin-bottom: 1rem;
+        }
+
+        .ai-detect-info h2 {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.25;
+            margin-bottom: .75rem;
+        }
+
+        .ai-detect-info h2 em {
+            color: #86efac;
+            font-style: normal;
+        }
+
+        .ai-detect-info p {
+            font-size: .88rem;
+            color: #bbf7d0;
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+        }
+
+        .ai-features-list {
+            display: flex;
+            flex-direction: column;
+            gap: .6rem;
+        }
+
+        .ai-feat-item {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            font-size: .83rem;
+            color: #d1fae5;
+            font-weight: 500;
+        }
+
+        .ai-feat-item svg {
+            width: 15px;
+            height: 15px;
+            stroke: #4ade80;
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .ai-detect-box {
+            background: #ffffff0d;
+            border: 1px solid #ffffff1a;
+            border-radius: 20px;
+            padding: 1.75rem;
+            backdrop-filter: blur(12px);
+        }
+
+        .ai-detect-box h3 {
+            font-size: .95rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .ai-detect-box h3 svg {
+            width: 18px;
+            height: 18px;
+            stroke: #4ade80;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .ai-upload-area {
+            border: 2px dashed #22c55e55;
+            border-radius: 14px;
+            padding: 2rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all .2s;
+            background: #22c55e08;
+            position: relative;
+        }
+
+        .ai-upload-area:hover {
+            border-color: #22c55e;
+            background: #22c55e11;
+        }
+
+        .ai-upload-area input[type=file] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        .ai-upload-icon {
+            width: 52px;
+            height: 52px;
+            background: #22c55e22;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto .75rem;
+        }
+
+        .ai-upload-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: #86efac;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .ai-upload-area p {
+            font-size: .82rem;
+            color: #86efac;
+            font-weight: 600;
+            margin-bottom: .25rem;
+        }
+
+        .ai-upload-area small {
+            font-size: .72rem;
+            color: #6ee7b7;
+            opacity: .7;
+        }
+
+        .ai-preview {
+            display: none;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .ai-preview img {
+            max-height: 140px;
+            border-radius: 10px;
+            border: 2px solid #22c55e44;
+            object-fit: cover;
+            max-width: 100%;
+        }
+
+        .btn-ai-analyze {
+            width: 100%;
+            margin-top: 1rem;
+            background: #22c55e;
+            color: #14532d;
+            border: none;
+            border-radius: 12px;
+            padding: .8rem 1rem;
+            font-size: .9rem;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            transition: all .15s;
+        }
+
+        .btn-ai-analyze:hover:not(:disabled) {
+            background: #4ade80;
+        }
+
+        .btn-ai-analyze:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .btn-ai-analyze svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .ai-result {
+            display: none;
+            margin-top: 1.25rem;
+            background: #fff;
+            border-radius: 14px;
+            padding: 1.25rem;
+            color: var(--text);
+        }
+
+        .ai-result-header {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            margin-bottom: .75rem;
+            font-weight: 700;
+            font-size: .9rem;
+            color: var(--green);
+        }
+
+        .ai-result-header svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--green);
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .ai-result-body {
+            font-size: .83rem;
+            line-height: 1.65;
+            color: #374151;
+        }
+
+        .ai-result-body strong {
+            color: var(--green-dark);
+        }
+
+        .ai-loading {
+            display: none;
+            text-align: center;
+            padding: .75rem;
+            color: #86efac;
+            font-size: .83rem;
+            font-weight: 600;
+        }
+
+        .ai-loading::after {
+            content: '';
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid #22c55e55;
+            border-top-color: #22c55e;
+            border-radius: 50%;
+            animation: spin .7s linear infinite;
+            margin-left: .5rem;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+   CTA BANNER (kêu gọi hành động)
+   ══════════════════════════════════════════════════════════════ */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 50%, var(--green) 100%);
+            padding: 3.5rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 280px;
+            height: 280px;
+            background: #22c55e11;
+            border-radius: 50%;
+        }
+
+        .cta-banner::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: -60px;
+            width: 320px;
+            height: 320px;
+            background: #22c55e09;
+            border-radius: 50%;
+        }
+
+        .cta-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-text h2 {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            margin-bottom: .5rem;
+        }
+
+        .cta-text p {
+            color: #285437;
+            font-size: .88rem;
+            max-width: 480px;
+            line-height: 1.6;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: .75rem;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta-white {
+            background: #fff;
+            color: var(--green);
+            border: none;
+            border-radius: 12px;
+            padding: .8rem 1.6rem;
+            font-size: .9rem;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            transition: all .15s;
+            box-shadow: 0 4px 16px #00000022;
+        }
+
+        .btn-cta-white:hover {
+            background: #f0fdf4;
+            transform: translateY(-1px);
+        }
+
+        .btn-cta-outline {
+            background: transparent;
+            color: var(--green-dark);
+            border: 2px solid var(--green-dark);
+            border-radius: 12px;
+            padding: .78rem 1.4rem;
+            font-size: .88rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            transition: all .15s;
+        }
+
+        .btn-cta-outline:hover {
+            border-color: var(--green);
+            background: var(--green-light);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════════════════════════════ */
+        footer {
+            background: var(--green-dark);
+            color: #d1fae5;
+            padding: 3rem 1.5rem 1.5rem;
+        }
+
+        .footer-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-brand .logo-wrap {
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand .logo-text {
+            color: #fff;
+        }
+
+        .footer-brand p {
+            font-size: .8rem;
+            line-height: 1.6;
+            color: #86efac;
+            max-width: 280px;
+        }
+
+        .footer-col h4 {
+            font-size: .78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: #fff;
+            margin-bottom: .75rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: .45rem;
+        }
+
+        .footer-col ul li a {
+            font-size: .8rem;
+            color: #86efac;
+            transition: color .12s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #ffffff15;
+            padding-top: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+
+        .footer-bottom p {
+            font-size: .75rem;
+            color: #4ade8088;
+        }
+
+        .footer-badges {
+            display: flex;
+            gap: .5rem;
+        }
+
+        .fbadge {
+            background: #ffffff0d;
+            border: 1px solid #ffffff15;
+            border-radius: 8px;
+            padding: .3rem .7rem;
+            font-size: .72rem;
+            color: #86efac;
+            font-weight: 600;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE (tablet & mobile)
+   ══════════════════════════════════════════════════════════════ */
+        @media(max-width:768px) {
+
+            .story-inner,
+            .ai-detect-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .partners-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .story-impact-row {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     TOP BAR
+     ══════════════════════════════════════════════════════════════ -->
+    <div class="topbar">
+        <span>🔋 Đăng ký thu gom pin hôm nay – Bảo vệ môi trường cùng PinSwap!</span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     HEADER
+     ══════════════════════════════════════════════════════════════ -->
+    <header>
+        <div class="header-inner">
+            <!-- Logo -->
+            <a class="logo-wrap" href="#hero">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="7" width="14" height="10" rx="2" />
+                        <path d="M16 11h3a2 2 0 0 1 0 4h-3" />
+                        <line x1="6" y1="11" x2="6" y2="13" />
+                        <line x1="9" y1="11" x2="9" y2="13" />
+                    </svg>
+                </div>
+                <div class="logo-text">PinSwap<small>Thu gom pin thân thiện</small></div>
+            </a>
+
+            <!-- Search bar -->
+            <div class="search-wrap">
+                <input type="text" placeholder="Tìm điểm thu gom, loại pin…" />
+                <button class="search-btn">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Actions (Login + Cart) -->
+            <div class="header-actions">
+                <a href="pinswap-dashboard/index.html" class="btn-login">Đăng nhập / Đăng ký</a>
+                <!-- <div class="btn-cart">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="7" width="14" height="10" rx="2" />
+                        <path d="M16 11h3a2 2 0 0 1 0 4h-3" />
+                    </svg>
+                    <span class="cart-badge">0</span>
+                </div> -->
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     NAVIGATION BAR
+     ══════════════════════════════════════════════════════════════ -->
+    <nav>
+        <div class="nav-inner">
+            <!-- Dropdown category button -->
+            <button class="cat-btn" id="catBtn" onclick="toggleDropdown()">
+                <svg viewBox="0 0 24 24">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+                Danh mục thu gom
+                <svg class="cat-chevron" viewBox="0 0 24 24">
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+            </button>
+
+            <!-- Dropdown menu -->
+            <div class="dropdown" id="dropdown">
+                <div class="dropdown-item">Pin AA / AAA (tiểu)<svg viewBox="0 0 24 24">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg></div>
+                <div class="dropdown-item">Pin Lithium-ion<svg viewBox="0 0 24 24">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg></div>
+                <div class="dropdown-item">Pin 9V (vuông)<svg viewBox="0 0 24 24">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg></div>
+                <div class="dropdown-item">Pin Coin / đồng xu<svg viewBox="0 0 24 24">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg></div>
+                <div class="dropdown-item">Pin sạc dự phòng<svg viewBox="0 0 24 24">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg></div>
+                <div class="dropdown-item">Pin xe điện / laptop<svg viewBox="0 0 24 24">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg></div>
+                <div class="dropdown-item">Combo nhiều loại<svg viewBox="0 0 24 24">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg></div>
+            </div>
+
+            <!-- Nav links -->
+            <div class="nav-links">
+                <a class="nav-link active" href="#hero">Trang chủ</a>
+                <a class="nav-link" href="#values">Về PinSwap</a>
+                <a class="nav-link" href="#categories">Loại pin nhận nộp</a>
+                <a class="nav-link" href="#ai-detect">Nhận diện AI</a>
+                <a class="nav-link" href="#how">Quy trình</a>
+                <a class="nav-link" href="#partners">Đối tác</a>
+                <a class="nav-link" href="#footer">Liên hệ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     HERO BANNER
+     ══════════════════════════════════════════════════════════════ -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <!-- Left: Text content -->
+            <div class="hero-left">
+                <div class="hero-tag">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    Nền tảng thu gom pin #1 Việt Nam
+                </div>
+                <h1 class="hero-title">Trao pin cũ –<br /><em>Nhận tương lai xanh</em></h1>
+                <p class="hero-sub">PinSwap kết nối người dùng với mạng lưới điểm thu gom pin đã qua sử dụng trên toàn
+                    quốc. Mỗi viên pin bạn nộp là một bước bảo vệ nguồn nước, đất và không khí.</p>
+                <div class="hero-bullets">
+                    <div class="hero-bullet"><svg viewBox="0 0 24 24">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>Xử lý đúng quy trình – không gây ô nhiễm thứ cấp</div>
+                    <div class="hero-bullet"><svg viewBox="0 0 24 24">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>Miễn phí hoàn toàn – không tốn bất kỳ chi phí</div>
+                    <div class="hero-bullet"><svg viewBox="0 0 24 24">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>Nhận chứng nhận đóng góp xanh sau mỗi lần nộp</div>
+                </div>
+                <div class="hero-cta">
+                    <a href="pinswap-dashboard/index.html" class="btn-hero-primary">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M5 12h14" />
+                            <path d="M12 5l7 7-7 7" />
+                        </svg>
+                        Đăng ký ngay
+                    </a>
+                    <a href="#categories" class="btn-hero-secondary">Xem điểm thu gom</a>
+                </div>
+            </div>
+
+            <!-- Right: Stat cards + notice -->
+            <div class="hero-right">
+                <div class="stat-cards">
+                    <div class="stat-card highlight">
+                        <div class="stat-icon"><svg viewBox="0 0 24 24">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg></div>
+                        <div class="stat-num">1.2<em>Tr</em></div>
+                        <div class="stat-desc">Viên pin đã thu gom</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><svg viewBox="0 0 24 24">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg></div>
+                        <div class="stat-num">86<em>Đ</em></div>
+                        <div class="stat-desc">Điểm thu gom toàn quốc</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><svg viewBox="0 0 24 24">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg></div>
+                        <div class="stat-num">4.8<em>K</em></div>
+                        <div class="stat-desc">Người tham gia</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><svg viewBox="0 0 24 24">
+                                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                                <polyline points="16 7 22 7 22 13" />
+                            </svg></div>
+                        <div class="stat-num">97<em>%</em></div>
+                        <div class="stat-desc">Tỉ lệ tái chế thành công</div>
+                    </div>
+                </div>
+                <div class="hero-notice">
+                    <div class="notice-dot"></div>
+                    <div class="notice-text"><strong>Mới:</strong> Điểm thu gom tại Q.7 & Bình Dương vừa được khai
+                        trương – nộp pin ngay hôm nay!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider dots -->
+        <!-- <div class="hero-dots">
+            <div class="hero-dot active"></div>
+            <div class="hero-dot"></div>
+            <div class="hero-dot"></div>
+        </div> -->
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     VALUES SECTION (6 giá trị cốt lõi)
+     ══════════════════════════════════════════════════════════════ -->
+    <section class="values" id="values">
+        <div class="values-inner">
+            <div class="section-title">
+                <h2>Kiến tạo <em>tương lai xanh</em> bền vững</h2>
+                <p>PinSwap không chỉ thu gom pin — chúng tôi xây dựng một hệ sinh thái tái chế có trách nhiệm vì một
+                    Việt Nam sạch hơn.</p>
+            </div>
+            <div class="values-grid">
+                <!-- Value card 1 -->
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22c4.97 0 9-4.03 9-9A9 9 0 1 0 3 13c0 4.97 4.03 9 9 9z" />
+                            <path d="M7 14l3-3 2 2 5-5" />
+                        </svg>
+                    </div>
+                    <div class="value-label">Thu gom<br />an toàn</div>
+                </div>
+                <!-- Value card 2 -->
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                            <path d="M3 3v5h5" />
+                        </svg>
+                    </div>
+                    <div class="value-label">Tái chế<br />vòng tuần hoàn</div>
+                </div>
+                <!-- Value card 3 -->
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                            <line x1="6" y1="2" x2="6" y2="4" />
+                            <line x1="10" y1="2" x2="10" y2="4" />
+                            <line x1="14" y1="2" x2="14" y2="4" />
+                        </svg>
+                    </div>
+                    <div class="value-label">Minh bạch<br />quy trình</div>
+                </div>
+                <!-- Value card 4 -->
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                    </div>
+                    <div class="value-label">Bảo vệ<br />môi trường</div>
+                </div>
+                <!-- Value card 5 -->
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7" />
+                            <rect x="14" y="3" width="7" height="7" />
+                            <rect x="14" y="14" width="7" height="7" />
+                            <rect x="3" y="14" width="7" height="7" />
+                        </svg>
+                    </div>
+                    <div class="value-label">Mạng lưới<br />rộng khắp</div>
+                </div>
+                <!-- Value card 6 -->
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                    </div>
+                    <div class="value-label">Lan tỏa<br />lối sống xanh</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     IMPACT STORY (câu chuyện tác động thật)
+     ══════════════════════════════════════════════════════════════ -->
+    <section class="story" id="story">
+        <div class="story-inner">
+            <!-- Image with badge -->
+            <div class="story-img-wrap">
+                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=700&q=80"
+                    alt="Học sinh thu gom pin cũ tại trường học ở TP.HCM" loading="lazy" />
+                <div class="story-badge">
+                    <div class="story-badge-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                    </div>
+                    <div class="story-badge-text">
+                        <strong>Đã xử lý an toàn</strong>
+                        <span>1.2 triệu viên pin · 2024</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="story-content">
+                <div class="section-label">Câu chuyện tác động thật</div>
+                <h2>Từ thùng rác đến <em>vòng tái sinh</em> — hành trình của một viên pin</h2>
+                <p>Mỗi năm, Việt Nam thải ra hàng triệu viên pin cũ. Phần lớn bị vứt chung với rác thải sinh hoạt, ngấm
+                    chì và thủy ngân vào đất và nguồn nước ngầm — gây hại đến sức khỏe của hàng triệu người trong nhiều
+                    thập kỷ.</p>
+
+                <!-- Quote from user -->
+                <div class="story-quote">
+                    "Trước khi có PinSwap, lớp mình chỉ biết bỏ pin vào thùng rác thường. Bây giờ mỗi tuần mình gom được
+                    cả túi pin cũ từ nhà hàng xóm và mang đến điểm thu gom trường — cảm giác làm được điều gì đó thật sự
+                    có ý nghĩa."
+                    <cite>— Nguyễn Minh Khôi, học sinh lớp 11, THPT Nguyễn Thị Minh Khai, TP.HCM</cite>
+                </div>
+
+                <p>PinSwap được xây dựng để biến mỗi học sinh, mỗi gia đình thành một mắt xích trong chuỗi tái chế có
+                    trách nhiệm — không tốn chi phí, không cần kỹ năng chuyên môn.</p>
+
+                <!-- Impact metrics -->
+                <div class="story-impact-row">
+                    <div class="story-impact-item">
+                        <div class="num">340<em style="font-size:1rem">kg</em></div>
+                        <div class="lbl">Chì & thủy ngân<br />được ngăn thấm đất</div>
+                    </div>
+                    <div class="story-impact-item">
+                        <div class="num">12<em style="font-size:1rem">trường</em></div>
+                        <div class="lbl">Đã triển khai<br />chương trình xanh</div>
+                    </div>
+                    <div class="story-impact-item">
+                        <div class="num">98<em style="font-size:1rem">%</em></div>
+                        <div class="lbl">Người dùng hài lòng<br />với quy trình</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     FEATURES STRIP (4 tính năng nổi bật)
+     ══════════════════════════════════════════════════════════════ -->
+    <div class="features-strip">
+        <div class="features-inner">
+            <!-- Feature 1 -->
+            <div class="feat">
+                <div class="feat-icon"><svg viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg></div>
+                <div class="feat-text"><strong>Miễn phí 100%</strong><span>Không tốn chi phí nộp pin</span></div>
+            </div>
+            <!-- Feature 2 -->
+            <div class="feat">
+                <div class="feat-icon"><svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg></div>
+                <div class="feat-text"><strong>Cập nhật thời gian thực</strong><span>Theo dõi pin đã nộp ngay</span>
+                </div>
+            </div>
+            <!-- Feature 3 -->
+            <div class="feat">
+                <div class="feat-icon"><svg viewBox="0 0 24 24">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg></div>
+                <div class="feat-text"><strong>86 điểm thu gom</strong><span>Trên toàn quốc</span></div>
+            </div>
+            <!-- Feature 4 -->
+            <div class="feat">
+                <div class="feat-icon"><svg viewBox="0 0 24 24">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                        <polyline points="10 9 9 9 8 9" />
+                    </svg></div>
+                <div class="feat-text"><strong>Chứng nhận xanh</strong><span>Nhận ngay sau mỗi lần nộp</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     CATEGORIES SECTION (4 loại pin phổ biến)
+     ══════════════════════════════════════════════════════════════ -->
+    <section class="categories" id="categories">
+        <div class="cats-inner">
+            <div class="section-title">
+                <h2>Các loại pin <em>chúng tôi thu gom</em></h2>
+                <p>Từ pin tiểu gia dụng đến pin lithium công nghệ cao — chúng tôi xử lý an toàn tất cả các loại pin phổ
+                    biến.</p>
+            </div>
+            <div class="cats-grid">
+                <!-- Category 1 -->
+                <div class="cat-card">
+                    <div class="cat-card-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="7" width="14" height="10" rx="2" />
+                            <path d="M16 11h3a2 2 0 0 1 0 4h-3" />
+                        </svg>
+                    </div>
+                    <span class="cat-count">Phổ biến nhất</span>
+                    <h3>Pin AA / AAA</h3>
+                    <p>Pin tiểu thông dụng dùng trong điều khiển, đồng hồ, đồ chơi và các thiết bị gia dụng hàng ngày.
+                    </p>
+                </div>
+                <!-- Category 2 -->
+                <div class="cat-card">
+                    <div class="cat-card-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="5" y="2" width="14" height="20" rx="2" />
+                            <line x1="10" y1="7" x2="14" y2="7" />
+                            <line x1="12" y1="7" x2="12" y2="11" />
+                        </svg>
+                    </div>
+                    <span class="cat-count">Công nghệ cao</span>
+                    <h3>Pin Lithium-ion</h3>
+                    <p>Pin dùng trong điện thoại, laptop, máy tính bảng và các thiết bị điện tử hiện đại.</p>
+                </div>
+                <!-- Category 3 -->
+                <div class="cat-card">
+                    <div class="cat-card-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="6" y="4" width="12" height="16" rx="2" />
+                            <line x1="10" y1="8" x2="14" y2="8" />
+                            <line x1="12" y1="8" x2="12" y2="12" />
+                            <circle cx="12" cy="16" r="1" />
+                        </svg>
+                    </div>
+                    <span class="cat-count">Nguy hại cao</span>
+                    <h3>Pin 9V & Pin vuông</h3>
+                    <p>Pin dùng trong smoke detector, máy đo điện và các thiết bị an toàn nhà thông minh.</p>
+                </div>
+                <!-- Category 4 -->
+                <div class="cat-card">
+                    <div class="cat-card-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9" />
+                            <circle cx="12" cy="12" r="3" />
+                            <line x1="12" y1="3" x2="12" y2="5" />
+                            <line x1="12" y1="19" x2="12" y2="21" />
+                            <line x1="3" y1="12" x2="5" y2="12" />
+                            <line x1="19" y1="12" x2="21" y2="12" />
+                        </svg>
+                    </div>
+                    <span class="cat-count">Đặc biệt</span>
+                    <h3>Pin Coin & đồng xu</h3>
+                    <p>Pin tròn dẹp dùng trong đồng hồ, máy nghe nhạc và thiết bị y tế nhỏ gọn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     HOW IT WORKS (quy trình 4 bước đơn giản)
+     ══════════════════════════════════════════════════════════════ -->
+    <section class="how" id="how">
+        <div class="how-inner">
+            <div class="section-title">
+                <h2>Quy trình <em>đơn giản</em> 4 bước</h2>
+                <p>Từ nhà bạn đến điểm thu gom — chỉ mất vài phút để làm điều có ý nghĩa cho môi trường.</p>
+            </div>
+            <div class="steps">
+                <!-- Step 1 -->
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <h4>Gom pin tại nhà</h4>
+                    <p>Gom tất cả pin cũ hỏng trong nhà vào một túi nhỏ.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <h4>Tìm điểm gần nhất</h4>
+                    <p>Dùng bản đồ PinSwap để tìm điểm thu gom gần nhà bạn nhất.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <h4>Nộp & xác nhận</h4>
+                    <p>Đến nộp pin, nhân viên cân và ghi nhận số lượng cho bạn.</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <h4>Nhận chứng nhận</h4>
+                    <p>Nhận ngay chứng nhận đóng góp xanh qua email hoặc app.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     PARTNERS (đối tác tin dùng)
+     ══════════════════════════════════════════════════════════════ -->
+    <section class="partners" id="partners">
+        <div class="partners-inner">
+            <div class="section-title">
+                <h2>Đối tác <em>tin tưởng</em> PinSwap</h2>
+                <p>Trường học, tổ chức môi trường và doanh nghiệp đồng hành cùng chúng tôi xây dựng cộng đồng xanh.</p>
+            </div>
+            <div class="partners-grid">
+                <!-- Partner 1 -->
+                <div class="partner-card">
+                    <div class="partner-icon" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6)">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                            <polyline points="9 22 9 12 15 12 15 22" />
+                        </svg>
+                    </div>
+                    <div class="partner-name">THPT Nguyễn Thị Minh Khai</div>
+                    <div class="partner-type">Trường học</div>
+                </div>
+                <!-- Partner 2 -->
+                <div class="partner-card">
+                    <div class="partner-icon" style="background:linear-gradient(135deg,#059669,#10b981)">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                    </div>
+                    <div class="partner-name">Trung tâm Bảo vệ Môi trường TP.HCM</div>
+                    <div class="partner-type">Tổ chức môi trường</div>
+                </div>
+                <!-- Partner 3 -->
+                <div class="partner-card">
+                    <div class="partner-icon" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="3" width="20" height="14" rx="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
+                    </div>
+                    <div class="partner-name">ĐH Khoa học Tự nhiên HCM</div>
+                    <div class="partner-type">Đại học / Nghiên cứu</div>
+                </div>
+                <!-- Partner 4 -->
+                <div class="partner-card">
+                    <div class="partner-icon" style="background:linear-gradient(135deg,#ea580c,#fb923c)">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                            <path d="M3 3v5h5" />
+                        </svg>
+                    </div>
+                    <div class="partner-name">GreenViet Recycling</div>
+                    <div class="partner-type">Doanh nghiệp tái chế</div>
+                </div>
+                <!-- Partner 5 -->
+                <div class="partner-card">
+                    <div class="partner-icon" style="background:linear-gradient(135deg,#0891b2,#22d3ee)">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <div class="partner-name">Hội Thanh niên xanh Việt Nam</div>
+                    <div class="partner-type">Tổ chức xã hội</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     TESTIMONIALS (đánh giá từ người dùng)
+     ══════════════════════════════════════════════════════════════ -->
+    <section class="testimonials" id="testimonials">
+        <div class="testimonials-inner">
+            <div class="section-title">
+                <h2>Người dùng <em>nói gì</em> về PinSwap?</h2>
+                <p>Hàng nghìn gia đình và trường học đã đồng hành — đây là những chia sẻ thật từ cộng đồng.</p>
+            </div>
+            <div class="testi-grid">
+                <!-- Testimonial 1 -->
+                <div class="testi-card">
+                    <div class="testi-quote-icon"><svg viewBox="0 0 24 24">
+                            <path
+                                d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" />
+                            <path
+                                d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" />
+                        </svg></div>
+                    <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="testi-text">"Ứng dụng rất dễ dùng, tìm điểm thu gom nhanh chóng. Mình đã nộp được hơn 50
+                        viên pin từ nhà và được cấp chứng nhận ngay. Sẽ tiếp tục ủng hộ!"</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar" style="background:#dcfce7;font-size:1.2rem">👩</div>
+                        <div class="testi-info">
+                            <strong>Trần Ngọc Lan</strong>
+                            <span>Nội trợ, Quận 3, TP.HCM</span>
+                            <span class="testi-tag">📦 Đã nộp 50+ viên</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testi-card">
+                    <div class="testi-quote-icon"><svg viewBox="0 0 24 24">
+                            <path
+                                d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" />
+                            <path
+                                d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" />
+                        </svg></div>
+                    <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="testi-text">"Trường tôi đã đăng ký làm điểm thu gom. Học sinh hưởng ứng rất tích cực, tuần
+                        đầu tiên đã gom được hơn 200 viên pin. Đây là chương trình giáo dục môi trường thực chất nhất
+                        tôi từng thấy."</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar" style="background:#dbeafe;font-size:1.2rem">👨‍🏫</div>
+                        <div class="testi-info">
+                            <strong>Thầy Nguyễn Hữu Phúc</strong>
+                            <span>Giáo viên Hóa, THPT Lê Quý Đôn</span>
+                            <span class="testi-tag">🏫 Điểm thu gom trường học</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testi-card">
+                    <div class="testi-quote-icon"><svg viewBox="0 0 24 24">
+                            <path
+                                d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" />
+                            <path
+                                d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" />
+                        </svg></div>
+                    <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>☆</span>
+                    </div>
+                    <p class="testi-text">"Tính năng AI nhận diện loại pin thật sự hữu ích — mình không biết pin máy ảnh
+                        cũ thuộc loại gì, chụp ảnh lên là ra ngay kết quả và hướng xử lý. Nếu có thêm điểm thưởng nữa
+                        thì tuyệt vời!"</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar" style="background:#fef9c3;font-size:1.2rem">👦</div>
+                        <div class="testi-info">
+                            <strong>Bùi Quốc Huy</strong>
+                            <span>Sinh viên ĐH Bách Khoa TP.HCM</span>
+                            <span class="testi-tag">🤖 Dùng tính năng AI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More button -->
+            <div class="testi-more-wrap">
+                <button class="btn-testi-more">Xem thêm đánh giá →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     AI BATTERY DETECTION (tính năng AI nhận diện pin)
+     ══════════════════════════════════════════════════════════════ -->
+    <section class="ai-detect" id="ai-detect">
+    <div class="ai-detect-inner">
+        <!-- Left: Info -->
+        <div class="ai-detect-info">
+            <div class="ai-badge">
+                <!-- <svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1H1a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z" /></svg> -->
+                Công nghệ AI · Mới 2026
+            </div>
+            <h2>AI nhận diện<br /><em>loại pin tự động</em></h2>
+            <p>Không biết viên pin của bạn thuộc loại gì? Chỉ cần chụp ảnh — AI của PinSwap sẽ phân tích và cho bạn biết cách xử lý đúng cách.</p>
+            <div class="ai-features-list">
+                <div class="ai-feat-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>Nhận diện 12+ loại pin phổ biến</div>
+                <div class="ai-feat-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>Hướng dẫn xử lý an toàn</div>
+                <div class="ai-feat-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>Gợi ý điểm thu gom gần nhất</div>
+            </div>
+        </div>
+
+        <!-- Right: Upload box -->
+        <div class="ai-detect-box">
+            <h3>
+                <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+                Tải ảnh pin lên
+            </h3>
+
+            <div class="ai-upload-area" id="aiUploadArea">
+                <input type="file" id="aiFileInput" accept="image/*" style="display:none" />
+                <div class="ai-upload-icon">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg>
+                </div>
+                <!-- <p id="uploadText">Chọn ảnh</p> -->
+                <!-- <small>Hỗ trợ JPG, PNG, HEIC · Tối đa 10MB</small> -->
+            </div>
+
+            <div class="ai-preview" id="aiPreview">
+                <img id="aiPreviewImg" src="" alt="Preview" />
+            </div>
+
+            <div class="ai-loading" id="aiLoading">Đang phân tích dữ liệu hình ảnh...</div>
+
+            <button class="btn-ai-analyze" id="aiBtnAnalyze" style="display:none">
+                Phân tích bằng AI
+            </button>
+
+            <div class="ai-result" id="aiResult">
+                <div class="ai-result-header">
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                    Kết quả AI: <span id="pinTypeName" style="margin-left:5px; color: #1e293b"></span>
+                </div>
+                <div class="ai-result-body" id="aiResultBody" style="font-size: 0.9rem; line-height: 1.5; color: #475569"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const aiFileInput = document.getElementById('aiFileInput');
+    const aiUploadArea = document.getElementById('aiUploadArea');
+    const aiPreview = document.getElementById('aiPreview');
+    const aiPreviewImg = document.getElementById('aiPreviewImg');
+    const aiBtnAnalyze = document.getElementById('aiBtnAnalyze');
+    const aiLoading = document.getElementById('aiLoading');
+    const aiResult = document.getElementById('aiResult');
+    const aiResultBody = document.getElementById('aiResultBody');
+    const pinTypeName = document.getElementById('pinTypeName');
+
+    // --- CẤU HÌNH API OPENROUTER ---
+    // const OPENROUTER_API_KEY = (typeof process !== 'undefined' && process.env.OPENROUTER_KEY) 
+    //                            ? process.env.OPENROUTER_KEY 
+    //                            : "";
+    const OPENROUTER_API_KEY = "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";
+    let base64Image = "";
+
+    aiUploadArea.addEventListener('click', function() {
+            aiFileInput.click();
+        });
+        
+    aiFileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                base64Image = event.target.result; // Lưu base64 để gửi API
+                aiPreviewImg.src = event.target.result;
+                aiPreview.style.display = 'block';
+                aiUploadArea.style.display = 'none';
+                aiBtnAnalyze.style.display = 'flex';
+                aiBtnAnalyze.disabled = false;
+                aiResult.style.display = 'none';
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // --- LOGIC GỌI API THẬT ---
+    aiBtnAnalyze.addEventListener('click', async function() {
+        if (!OPENROUTER_API_KEY) {
+            alert("Lỗi: API Key chưa được thiết lập trên Netlify!");
+            return;
+        }
+        aiBtnAnalyze.style.display = 'none';
+        aiLoading.style.display = 'block';
+
+        try {
+            const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    "model": "google/gemini-2.0-flash-001",
+                    "messages": [
+                        {
+                            "role": "user",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "Chỉ phân tích ảnh về pin này, nếu ngoài pin thì trả về thông báo 'Đây không phải ảnh pin. Vui lòng gửi ảnh khác.'. Khi trả lời, trả về định dạng HTML như sau: <p>• <b>Đặc điểm:</b> ...</p> <p>• <b>Nguy hại:</b> ...</p> <p>• <b>Lời khuyên:</b> ...</p>. Ngoài ra hãy cho biết tên loại pin đó để điền vào tiêu đề."
+                                },
+                                {
+                                    "type": "image_url",
+                                    "image_url": { "url": base64Image }
+                                }
+                            ]
+                        }
+                    ]
+                })
+            });
+
+            const data = await response.json();
+            const content = data.choices[0].message.content;
+
+            // Xử lý tách tên pin (giả định AI trả về tên ở dòng đầu hoặc tự trích xuất)
+            aiLoading.style.display = 'none';
+            aiResult.style.display = 'block';
+            
+            // Cập nhật UI với dữ liệu từ AI
+            pinTypeName.innerText = "Phân tích hoàn tất"; 
+            aiResultBody.innerHTML = content + `
+                <button onclick="location.reload()" style="margin-top:10px; background:none; border:1px solid #ccc; padding:5px 10px; border-radius:5px; cursor:pointer; font-size:12px">Thử ảnh khác</button>
+            `;
+
+        } catch (error) {
+            aiLoading.style.display = 'none';
+            aiResult.style.display = 'block';
+            pinTypeName.innerText = "Lỗi kết nối";
+            aiResultBody.innerHTML = "Không thể kết nối với API OpenRouter. Vui lòng kiểm tra lại Key hoặc kết nối mạng.";
+            console.error(error);
+        }
+    });
+</script>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     CTA BANNER (kêu gọi hành động cuối trang)
+     ══════════════════════════════════════════════════════════════ -->
+    <section class="cta-banner" id="cta">
+        <div class="cta-inner">
+            <div class="cta-text">
+                <h2>Sẵn sàng bảo vệ môi trường cùng PinSwap?</h2>
+                <p>Hàng nghìn người đã tin tưởng và đồng hành. Hãy là một phần của cộng đồng xanh ngay hôm nay — miễn
+                    phí hoàn toàn!</p>
+            </div>
+            <div class="cta-actions">
+                <a href="PinSwap_v5.html" class="btn-cta-white">
+                    <svg viewBox="0 0 24 24"
+                        style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round">
+                        <path d="M5 12h14" />
+                        <path d="M12 5l7 7-7 7" />
+                    </svg>
+                    Bắt đầu ngay
+                </a>
+                <a href="#how" class="btn-cta-outline">Tìm hiểu thêm</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════════════════════════════ -->
+    <footer id="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <!-- Brand column -->
+                <div class="footer-brand">
+                    <div class="logo-wrap">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="7" width="14" height="10" rx="2" />
+                                <path d="M16 11h3a2 2 0 0 1 0 4h-3" />
+                                <line x1="6" y1="11" x2="6" y2="13" />
+                                <line x1="9" y1="11" x2="9" y2="13" />
+                            </svg>
+                        </div>
+                        <div class="logo-text">PinSwap</div>
+                    </div>
+                    <p>Nền tảng thu gom và tái chế pin đã qua sử dụng, góp phần xây dựng Việt Nam xanh - sạch - bền
+                        vững.</p>
+                </div>
+
+                <!-- Services column -->
+                <div class="footer-col">
+                    <h4>Dịch vụ</h4>
+                    <ul>
+                        <li><a href="#">Điểm thu gom</a></li>
+                        <li><a href="#">Tra cứu pin</a></li>
+                        <li><a href="#">Quản lý Web</a></li>
+                        <li><a href="#">API tích hợp</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support column -->
+                <div class="footer-col">
+                    <h4>Hỗ trợ</h4>
+                    <ul>
+                        <li><a href="#">Hướng dẫn</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                        <li><a href="#">Blog xanh</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company column -->
+                <div class="footer-col">
+                    <h4>Công ty</h4>
+                    <ul>
+                        <li><a href="#">Về chúng tôi</a></li>
+                        <li><a href="#">Đối tác</a></li>
+                        <li><a href="#">Tuyển dụng</a></li>
+                        <li><a href="#">Chính sách</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer bottom -->
+            <div class="footer-bottom">
+                <p>© 2026 PinSwap. Xây dựng vì một Việt Nam xanh hơn 🌿</p>
+                <div class="footer-badges">
+                    <span class="fbadge">♻️ Tái chế</span>
+                    <span class="fbadge">🌿 Xanh</span>
+                    <span class="fbadge">🔋 Pin an toàn</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+     JAVASCRIPT
+     ══════════════════════════════════════════════════════════════ -->
+    <script>
+        /* ─────────────────────────────────────────────────────────────
+           DROPDOWN TOGGLE (category menu)
+           ───────────────────────────────────────────────────────────── */
+        function toggleDropdown() {
+            const btn = document.getElementById('catBtn');
+            const dd = document.getElementById('dropdown');
+            btn.classList.toggle('open');
+            dd.classList.toggle('show');
+        }
+
+        // Đóng dropdown khi click bên ngoài
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.cat-btn') && !e.target.closest('.dropdown')) {
+                document.getElementById('catBtn').classList.remove('open');
+                document.getElementById('dropdown').classList.remove('show');
+            }
+        });
+
+        /* ─────────────────────────────────────────────────────────────
+           HERO DOT SLIDER (auto-rotate hero dots)
+           ───────────────────────────────────────────────────────────── */
+        let dotIdx = 0;
+        const dots = document.querySelectorAll('.hero-dot');
+
+        // Auto-rotate mỗi 3 giây
+        setInterval(() => {
+            dots[dotIdx].classList.remove('active');
+            dotIdx = (dotIdx + 1) % dots.length;
+            dots[dotIdx].classList.add('active');
+        }, 3000);
+
+        // Click để chuyển manual
+        dots.forEach((d, i) => d.addEventListener('click', () => {
+            dots[dotIdx].classList.remove('active');
+            dotIdx = i;
+            dots[i].classList.add('active');
+        }));
+
+        /* ─────────────────────────────────────────────────────────────
+           AI BATTERY DETECTION
+           ───────────────────────────────────────────────────────────── */
+        let selectedImageBase64 = null;   // Lưu base64 của ảnh đã chọn
+        let selectedImageType = null;     // Lưu mime type (image/jpeg, image/png...)
+
+        /**
+         * Xử lý khi người dùng chọn ảnh từ file input
+         */
+        function handleImageSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const dataUrl = e.target.result;
+                selectedImageBase64 = dataUrl.split(',')[1];  // Lấy phần base64 sau dấu phẩy
+                selectedImageType = file.type || 'image/jpeg';
+
+                // Hiển thị preview ảnh
+                const preview = document.getElementById('aiPreview');
+                const previewImg = document.getElementById('aiPreviewImg');
+                const btn = document.getElementById('aiBtnAnalyze');
+                const result = document.getElementById('aiResult');
+                const loading = document.getElementById('aiLoading');
+
+                previewImg.src = dataUrl;
+                preview.style.display = 'block';
+                btn.style.display = 'flex';
+                btn.disabled = false;
+                result.style.display = 'none';
+                loading.style.display = 'none';
+
+                // Đổi màu border upload area
+                document.getElementById('aiUploadArea').style.borderColor = '#22c55e';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /**
+         * Gọi API Claude để phân tích ảnh pin
+         */
+        async function analyzePin() {
+            if (!selectedImageBase64) return;
+
+            const btn = document.getElementById('aiBtnAnalyze');
+            const loading = document.getElementById('aiLoading');
+            const result = document.getElementById('aiResult');
+            const resultBody = document.getElementById('aiResultBody');
+
+            // Disable button và hiện loading
+            btn.disabled = true;
+            loading.style.display = 'block';
+            result.style.display = 'none';
+
+            try {
+                // Gọi Claude API (cần có API key thực)
+                const response = await fetch("https://api.anthropic.com/v1/messages", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        model: "claude-sonnet-4-20250514",
+                        max_tokens: 1000,
+                        system: `Bạn là chuyên gia nhận diện pin và tư vấn tái chế pin cho nền tảng PinSwap Việt Nam. 
+Nhiệm vụ: phân tích ảnh pin người dùng gửi lên và trả lời bằng tiếng Việt theo đúng format HTML sau (không thêm gì khác):
+<strong>Loại pin:</strong> [tên loại pin]<br/>
+<strong>Ký hiệu hóa học:</strong> [ví dụ Li-ion, NiMH, Alkaline...]<br/>
+<strong>Mức độ nguy hại:</strong> [Thấp / Trung bình / Cao] — [giải thích ngắn 1 câu]<br/>
+<strong>Cách xử lý an toàn:</strong> [2-3 câu hướng dẫn cụ thể]<br/>
+<strong>Điểm thu gom phù hợp:</strong> [loại điểm nào nhận loại pin này]<br/>
+<strong>Lưu ý đặc biệt:</strong> [1 câu cảnh báo nếu có, hoặc "Không có"]
+
+Nếu ảnh không phải pin, hãy trả về: <strong>⚠️ Không nhận diện được pin trong ảnh.</strong> Vui lòng chụp lại ảnh rõ hơn và đảm bảo pin hiện rõ trong khung hình.`,
+                        messages: [{
+                            role: "user",
+                            content: [{
+                                type: "image",
+                                source: {
+                                    type: "base64",
+                                    media_type: selectedImageType,
+                                    data: selectedImageBase64
+                                }
+                            }, {
+                                type: "text",
+                                text: "Hãy nhận diện loại pin trong ảnh này và tư vấn cách xử lý tái chế đúng cách."
+                            }]
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                const text = data.content && data.content[0] ? data.content[0].text : 'Không thể phân tích. Vui lòng thử lại.';
+
+                // Hiển thị kết quả
+                resultBody.innerHTML = text;
+                result.style.display = 'block';
+            } catch (err) {
+                // Xử lý lỗi
+                resultBody.innerHTML = '<strong style="color:#dc2626">⚠️ Lỗi kết nối.</strong> Vui lòng kiểm tra mạng và thử lại.';
+                result.style.display = 'block';
+            } finally {
+                // Ẩn loading, enable lại button
+                loading.style.display = 'none';
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+
+</html>
