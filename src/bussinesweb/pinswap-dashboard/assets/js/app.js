@@ -31,6 +31,40 @@
         const [password, setPassword] = useState("");
         const [error, setError] = useState("");
         const [loading, setLoading] = useState(false);
+        const [loginStats, setLoginStats] = useState({ co2: "8.4t", batteries: "48.6K", partners: 24 });
+
+        useEffect(() => {
+            if (typeof firestore === "undefined") return;
+
+            const unsub1 = firestore.collection("businessRegistrations").onSnapshot(snap => {
+                setLoginStats(p => ({ ...p, partners: snap.size }));
+            });
+
+            let reqCount = 0;
+            let manualCount = 0;
+            const updateStats = () => {
+                const total = reqCount + manualCount;
+                if (total > 0) {
+                    setLoginStats(p => ({ 
+                        ...p, 
+                        batteries: total >= 1000 ? (total/1000).toFixed(1) + "K" : total.toString(),
+                        co2: ((total * 0.23) / 1000).toFixed(1) + "t"
+                    }));
+                }
+            };
+
+            const unsub2 = firestore.collection("requests").onSnapshot(snap => {
+                reqCount = snap.docs.reduce((sum, doc) => sum + (parseInt(doc.data().pinCount) || 0), 0);
+                updateStats();
+            });
+
+            const unsub3 = firestore.collection("thu_gom_pin").onSnapshot(snap => {
+                manualCount = snap.docs.reduce((sum, doc) => sum + (parseInt(doc.data().qty) || 0), 0);
+                updateStats();
+            });
+
+            return () => { unsub1(); unsub2(); unsub3(); };
+        }, []);
 
         async function handleSubmit(event) {
             event.preventDefault();
@@ -56,29 +90,29 @@
                     )
                 ),
                 h("div", { className: "auth-copy" },
-                    h("span", { className: "hero-eyebrow" }, h(Icon, { name: "leaf" }), " Firebase secured portal"),
+                    // h("span", { className: "hero-eyebrow" }, h(Icon, { name: "leaf" }), " Firebase secured portal"),
                     h("h1", null, "Đăng nhập để quản lý tác động môi trường."),
                     h("p", null, "Dashboard PinSwap kết nối tài khoản người dùng, doanh nghiệp xanh, ứng dụng mobile và các chỉ số sustainability trong một workspace hiện đại.")
                 ),
                 h("div", { className: "grid grid-3" },
                     h("div", { className: "metric-card" },
                         h("div", { className: "metric-icon" }, h(Icon, { name: "earth" })),
-                        h("div", null, h("div", { className: "metric-value" }, "8.4t"), h("div", { className: "metric-label" }, "CO₂ avoided mock"))
+                        h("div", null, h("div", { className: "metric-value" }, loginStats.co2), h("div", { className: "metric-label" }, "CO₂ avoided"))
                     ),
                     h("div", { className: "metric-card" },
                         h("div", { className: "metric-icon blue" }, h(Icon, { name: "battery" })),
-                        h("div", null, h("div", { className: "metric-value" }, "48.6K"), h("div", { className: "metric-label" }, "Batteries tracked"))
+                        h("div", null, h("div", { className: "metric-value" }, loginStats.batteries), h("div", { className: "metric-label" }, "Batteries tracked"))
                     ),
                     h("div", { className: "metric-card" },
                         h("div", { className: "metric-icon amber" }, h(Icon, { name: "organization" })),
-                        h("div", null, h("div", { className: "metric-value" }, "24"), h("div", { className: "metric-label" }, "Eco partners"))
+                        h("div", null, h("div", { className: "metric-value" }, loginStats.partners), h("div", { className: "metric-label" }, "Eco partners"))
                     )
                 )
             ),
             h("section", { className: "auth-panel-wrap" },
                 h("div", { className: "auth-panel" },
                     h("h2", null, "Đăng nhập"),
-                    h("p", null, "Sử dụng tài khoản Firebase trong thư mục admin để truy cập dashboard."),
+                    // h("p", null, "Sử dụng tài khoản Firebase trong thư mục admin để truy cập dashboard."),
                     h("form", { className: "auth-form", onSubmit: handleSubmit },
                         h("div", { className: "field" },
                             h("label", { htmlFor: "email" }, "Email"),
@@ -129,18 +163,51 @@
         const [registeredBusiness, setRegisteredBusiness] = useState(null);
         const [firebaseBusinesses, setFirebaseBusinesses] = useState([]);
         const [businessesLoading, setBusinessesLoading] = useState(true);
+        const [globalStats, setGlobalStats] = useState({ batteries: 0, co2: 0, points: 0, activities: [] });
+        const [preferences, setPreferences] = useState({
+            campaignAlerts: true,
+            monthlyReport: true,
+            appSync: true
+        });
+
+        const togglePreference = async (key) => {
+            const newValue = !preferences[key];
+            setPreferences(prev => ({ ...prev, [key]: newValue }));
+            showToast("success", "Đã lưu cài đặt", "Tùy chọn của bạn đã được cập nhật.");
+            if (typeof firestore !== "undefined" && user?.uid) {
+                 try {
+                     await firestore.collection("userProfiles").doc(user.uid).set({
+                         preferences: { [key]: newValue }
+                     }, { merge: true });
+                 } catch (e) {
+                     console.error("Lỗi khi lưu preferences:", e);
+                 }
+            }
+        };
+
+        // Load profile & preferences
+        useEffect(() => {
+            if (typeof firestore === "undefined" || !user?.uid) return;
+            const unsub = firestore.collection("userProfiles").doc(user.uid).onSnapshot(doc => {
+                if (doc.exists) {
+                    const data = doc.data();
+                    if (data.preferences) setPreferences(prev => ({ ...prev, ...data.preferences }));
+                }
+            });
+            return unsub;
+        }, [user?.uid]);
 
         const filteredOrganizations = useMemo(() => {
             const keyword = orgQuery.trim().toLowerCase();
-            if (!keyword) return mockOrganizations;
-            return mockOrganizations.filter((org) => [
-                org.name,
-                org.field,
-                org.city,
-                org.level,
-                org.code
+            const sourceOrgs = firebaseBusinesses.length > 0 ? firebaseBusinesses : mockOrganizations;
+            if (!keyword) return sourceOrgs;
+            return sourceOrgs.filter((org) => [
+                org.orgName || org.name,
+                org.orgType || org.field,
+                org.address || org.city,
+                org.enterpriseCode || org.code
             ].join(" ").toLowerCase().includes(keyword));
-        }, [orgQuery]);
+        }, [orgQuery, firebaseBusinesses]);
 
         useEffect(() => {
             if (typeof firestore === "undefined" || !user?.uid) {
@@ -189,6 +256,46 @@
 
             return unsubscribe;
         }, [user?.uid]);
+
+        // Fetch global stats
+        useEffect(() => {
+            if (typeof firestore === "undefined") return undefined;
+
+            let reqCount = 0;
+            let manualCount = 0;
+            
+            const updateStats = () => {
+                const total = reqCount + manualCount;
+                setGlobalStats(prev => ({
+                    ...prev,
+                    batteries: total,
+                    co2: (total * 0.23).toFixed(1),
+                    points: total * 67
+                }));
+            };
+
+            const unsub1 = firestore.collection("requests").onSnapshot(snap => {
+                reqCount = snap.docs.reduce((sum, doc) => sum + (parseInt(doc.data().pinCount) || 0), 0);
+                updateStats();
+            });
+
+            const unsub2 = firestore.collection("thu_gom_pin").onSnapshot(snap => {
+                manualCount = snap.docs.reduce((sum, doc) => sum + (parseInt(doc.data().qty) || 0), 0);
+                updateStats();
+            });
+
+            const unsub3 = firestore.collection("userMemberships").orderBy("joinedAt", "desc").limit(5).onSnapshot(snap => {
+                 const recentActivities = snap.docs.map(doc => ({
+                     title: `Tham gia ${doc.data().orgName || "tổ chức"}`,
+                     copy: `Thành viên mới gia nhập hệ sinh thái PinSwap.`,
+                     time: formatFirestoreDate(doc.data().joinedAt),
+                     icon: "organization"
+                 }));
+                 setGlobalStats(prev => ({ ...prev, activities: recentActivities.length > 0 ? recentActivities : mockActivities }));
+            });
+
+            return () => { unsub1(); unsub2(); unsub3(); };
+        }, []);
 
         function showToast(type, title, message) {
             const id = Date.now() + Math.random();
@@ -351,8 +458,13 @@
                     h(Topbar, {
                         activeNav,
                         currentProfile,
+                        searchQuery: orgQuery,
+                        onSearchChange: (val) => {
+                            setOrgQuery(val);
+                            if (val && activeNav !== "organizations") setNav("organizations");
+                        },
                         onToggleSidebar: () => setSidebarOpen((value) => !value),
-                        onNotify: () => showToast("success", "Không có cảnh báo mới", "Workspace hiện ổn định và đã đồng bộ Firebase."),
+                        onNotify: () => showToast("success", "Hệ thống hoạt động tốt", "Dữ liệu đang được đồng bộ realtime với Firebase."),
                         onSignOut: () => auth.signOut()
                     }),
                     h("main", { className: "content", tabIndex: "-1" },
@@ -371,7 +483,10 @@
                             registeredBusiness,
                             firebaseBusinesses,
                             businessesLoading,
-                            showToast
+                            showToast,
+                            globalStats,
+                            preferences,
+                            togglePreference
                         })
                     )
                 )
@@ -394,17 +509,17 @@
                 )
             ),
             h("div", { className: "sidebar-scroll" },
-                h("div", { className: "sidebar-label" }, "Tài khoản"),
-                h("div", { className: "role-switch", "aria-label": "Chuyển loại tài khoản" },
-                    h("button", { className: "role-button active", type: "button", "aria-pressed": "true" },
-                        h(Icon, { name: "user" }),
-                        h("span", { className: "role-text" }, "Người dùng")
-                    ),
-                    h("button", { className: "role-button", type: "button", onClick: () => window.location.href = "PinSwap_v5.html" },
-                        h(Icon, { name: "business" }),
-                        h("span", { className: "role-text" }, "Doanh nghiệp")
-                    )
-                ),
+                // h("div", { className: "sidebar-label" }, "Tài khoản"),
+                // h("div", { className: "role-switch", "aria-label": "Chuyển loại tài khoản" },
+                //     h("button", { className: "role-button active", type: "button", "aria-pressed": "true" },
+                //         h(Icon, { name: "user" }),
+                //         h("span", { className: "role-text" }, "Người dùng")
+                //     ),
+                //     h("button", { className: "role-button", type: "button", onClick: () => window.location.href = "PinSwap_v5.html" },
+                //         h(Icon, { name: "business" }),
+                //         h("span", { className: "role-text" }, "Doanh nghiệp")
+                //     )
+                // ),
                 h("div", { className: "sidebar-label" }, "Workspace"),
                 h("nav", { className: "nav-list", "aria-label": "Điều hướng dashboard" },
                     navItems.map((item) => h("button", {
@@ -423,7 +538,7 @@
         );
     }
 
-    function Topbar({ activeNav, currentProfile, onToggleSidebar, onNotify, onSignOut }) {
+    function Topbar({ activeNav, currentProfile, searchQuery, onSearchChange, onToggleSidebar, onNotify, onSignOut }) {
         const active = navItems.find((item) => item.key === activeNav);
 
         return h("header", { className: "topbar" },
@@ -437,9 +552,14 @@
                 )
             ),
             h("div", { className: "topbar-actions" },
-                h("label", { className: "search-box", "aria-label": "Tìm kiếm trong workspace" },
+                h("label", { className: "search-box", "aria-label": "Tìm kiếm tổ chức" },
                     h(Icon, { name: "dashboard" }),
-                    h("input", { type: "search", placeholder: "Tìm tổ chức, chiến dịch..." })
+                    h("input", { 
+                        type: "search", 
+                        placeholder: "Tìm tổ chức, chiến dịch...",
+                        value: searchQuery || "",
+                        onChange: (e) => onSearchChange(e.target.value)
+                    })
                 ),
                 h("button", { className: "icon-button", type: "button", "aria-label": "Thông báo", onClick: onNotify },
                     h(Icon, { name: "activity" })
@@ -469,10 +589,24 @@
             registeredBusiness,
             firebaseBusinesses,
             businessesLoading,
-            showToast
+            showToast,
+            globalStats,
+            preferences,
+            togglePreference
         } = props;
         const [enterpriseCode, setEnterpriseCode] = useState("");
         const displayName = user.displayName || mockUser.name;
+        
+        // Computed User Metrics
+        const dynamicMetrics = [
+            { label: "Pin toàn hệ thống", value: globalStats.batteries.toLocaleString("vi-VN"), detail: "Dữ liệu realtime", icon: "battery", tone: "success" },
+            { label: "CO₂ reduction", value: `${globalStats.co2} kg`, detail: "Ước tính toàn mạng lưới", icon: "earth", tone: "blue" },
+            { label: "Sustainability points", value: globalStats.points.toLocaleString("vi-VN"), detail: "Tổng điểm quy đổi", icon: "points", tone: "amber" },
+            { label: "Tổ chức tham gia", value: joinedOrgs.length.toString(), detail: "Hồ sơ của bạn", icon: "organization", tone: "success" }
+        ];
+
+        const greenScore = Math.floor(globalStats.batteries * 0.5 + joinedOrgs.length * 50);
+        const scoreProgress = Math.min(greenScore / 2000 * 100, 100);
 
         return h(React.Fragment, null,
             h("section", { className: "workspace-hero", id: "dashboard", "data-section": "dashboard" },
@@ -506,17 +640,17 @@
                             h("h3", { className: "card-title" }, "Green Score"),
                             h("p", { className: "card-copy" }, "Điểm tổng hợp từ hoạt động app, chiến dịch và cộng đồng.")
                         ),
-                        h(Badge, { tone: "success", label: "Top 12%" })
+                        h(Badge, { tone: "success", label: "Realtime" })
                     ),
                     h("div", null,
-                        h("div", { className: "score-value" }, mockUser.greenScore),
+                        h("div", { className: "score-value" }, greenScore.toLocaleString("vi-VN")),
                         h("div", { className: "score-line", "aria-label": "Tiến độ Green Score" },
-                            h("span", { style: { "--value": `${mockUser.scoreProgress}%` } })
+                            h("span", { style: { "--value": `${scoreProgress}%` } })
                         )
                     )
                 )
             ),
-            h(ImpactSection),
+            h(ImpactSection, { metrics: dynamicMetrics }),
             h(DownloadSection, { showToast }),
             h("section", { className: "section", id: "organizations", "data-section": "organizations" },
                 h(SectionHeader, {
@@ -582,20 +716,20 @@
                 loading: businessesLoading,
                 onRegister: openBusinessRegistration
             }),
-            h(ActivitySection),
-            h(SettingsSection)
+            h(ActivitySection, { activities: globalStats.activities }),
+            h(SettingsSection, { preferences, togglePreference })
         );
     }
 
-    function ImpactSection() {
+    function ImpactSection({ metrics }) {
         return h("section", { className: "section", id: "sustainability", "data-section": "sustainability" },
             h(SectionHeader, {
                 title: "Environmental Impact",
-                subtitle: "Số liệu mock từ hệ sinh thái PinSwap và mobile app.",
-                action: h(Badge, { tone: "amber", label: "Monthly impact snapshot" })
+                subtitle: "Số liệu realtime tổng hợp từ hệ sinh thái PinSwap.",
+                action: h(Badge, { tone: "success", label: "Live Data" })
             }),
             h("div", { className: "grid grid-4" },
-                mockUserMetrics.map((metric) => h(MetricCard, { key: metric.label, metric }))
+                (metrics || mockUserMetrics).map((metric) => h(MetricCard, { key: metric.label, metric }))
             )
         );
     }
@@ -612,14 +746,14 @@
         );
     }
 
-    function ActivitySection() {
+    function ActivitySection({ activities }) {
         return h("section", { className: "section", id: "activity", "data-section": "activity" },
             h(SectionHeader, {
                 title: "Activity Timeline",
-                subtitle: "Các mốc sustainability gần đây của tài khoản."
+                subtitle: "Hoạt động mới nhất trong mạng lưới."
             }),
             h("div", { className: "timeline-panel" },
-                mockActivities.map((item) => h("article", { className: "timeline-item", key: item.title },
+                (activities || mockActivities).map((item, idx) => h("article", { className: "timeline-item", key: idx },
                     h("div", { className: "timeline-dot" }, h(Icon, { name: item.icon })),
                     h("div", null, h("h3", { className: "timeline-title" }, item.title), h("p", { className: "timeline-copy" }, item.copy)),
                     h("time", { className: "timeline-time" }, item.time)
@@ -754,22 +888,36 @@
         return `${codePrefix}-${randomNum}`;
     }
 
-    function SettingsSection() {
+    function SettingsSection({ preferences, togglePreference }) {
         return h("section", { className: "section", id: "settings", "data-section": "settings" },
             h(SectionHeader, {
                 title: "Settings & Access",
-                subtitle: "Trạng thái thông báo, quyền truy cập và lời mời."
+                subtitle: "Trạng thái thông báo, quyền truy cập và tùy chọn cá nhân được lưu trên Cloud."
             }),
             h("div", { className: "grid grid-2" },
                 h("div", { className: "card" },
                     h("div", { className: "card-head" },
-                        h("div", null, h("h3", { className: "card-title" }, "Preferences"), h("p", { className: "card-copy" }, "Thông báo chiến dịch, email tác động môi trường và đồng bộ thiết bị đang bật.")),
-                        h(Badge, { tone: "success", label: "Synced" })
+                        h("div", null, h("h3", { className: "card-title" }, "Preferences"), h("p", { className: "card-copy" }, "Nhấp vào các huy hiệu để bật/tắt tính năng đồng bộ.")),
+                        h(Badge, { tone: "success", label: "Cloud Synced" })
                     ),
-                    h("div", { className: "badge-row" },
-                        h(Badge, { label: "Campaign alerts" }),
-                        h(Badge, { label: "Monthly report" }),
-                        h(Badge, { label: "App sync" })
+                    h("div", { className: "badge-row", style: { marginTop: "1rem" } },
+                        h("button", { 
+                            className: `badge ${preferences.campaignAlerts ? "blue" : ""}`, 
+                            style: { cursor: "pointer", border: "none", fontFamily: "inherit" },
+                            onClick: () => togglePreference("campaignAlerts") 
+                        }, preferences.campaignAlerts ? "✓ Campaign alerts" : "Campaign alerts"),
+                        
+                        h("button", { 
+                            className: `badge ${preferences.monthlyReport ? "success" : ""}`, 
+                            style: { cursor: "pointer", border: "none", fontFamily: "inherit" },
+                            onClick: () => togglePreference("monthlyReport") 
+                        }, preferences.monthlyReport ? "✓ Monthly report" : "Monthly report"),
+                        
+                        h("button", { 
+                            className: `badge ${preferences.appSync ? "amber" : ""}`, 
+                            style: { cursor: "pointer", border: "none", fontFamily: "inherit" },
+                            onClick: () => togglePreference("appSync") 
+                        }, preferences.appSync ? "✓ App sync" : "App sync")
                     )
                 ),
                 h(EmptyState, { icon: "check", title: "Không có lời mời đang chờ", text: "Tài khoản của bạn hiện không có yêu cầu hoặc cảnh báo cần xử lý." })
@@ -956,15 +1104,20 @@
     }
 
     function OrganizationCard({ org, onJoin }) {
+        const code = org.enterpriseCode || org.code;
+        const name = org.orgName || org.name;
+        const field = org.orgType || org.field || "Chưa phân loại";
+        const members = org.members || 0;
+        
         return h("article", { className: "card organization-card" },
-            h("div", { className: "org-logo" }, org.logo),
+            h("div", { className: "org-logo" }, makeInitials(name)),
             h("div", null,
-                h("h3", { className: "org-name" }, org.name),
-                h("div", { className: "org-meta" }, `${org.field} · ${org.city} · ${org.members.toLocaleString("vi-VN")} thành viên`),
-                h("p", { className: "card-copy" }, org.summary),
-                h("div", { className: "badge-row" }, h(Badge, { tone: "success", label: org.level }), h(Badge, { label: org.code }))
+                h("h3", { className: "org-name" }, name),
+                h("div", { className: "org-meta" }, `${field} · ${org.address || org.city || ""} · ${members.toLocaleString("vi-VN")} thành viên`),
+                h("p", { className: "card-copy" }, org.description || org.summary || ""),
+                h("div", { className: "badge-row" }, h(Badge, { tone: "success", label: org.level || org.status || "Active" }), h(Badge, { label: code }))
             ),
-            h("button", { className: "btn btn-secondary", type: "button", onClick: () => onJoin(org.code) }, "Tham gia")
+            h("button", { className: "btn btn-secondary", type: "button", onClick: () => onJoin(code) }, "Tham gia")
         );
     }
 

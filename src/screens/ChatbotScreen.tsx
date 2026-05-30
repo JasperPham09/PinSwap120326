@@ -82,15 +82,15 @@ const ChatbotScreen = () => {
         if (storedHasGreeted === "true") {
           setHasGreeted(true);
         } else {
-          // Nếu chưa chào, thêm tin nhắn chào mừng và cập nhật trạng thái
+          // // Nếu chưa chào, thêm tin nhắn chào mừng và cập nhật trạng thái
           // const welcomeMessage: Message = {
           //   id: Date.now().toString() + "_welcome",
           //   text: prompts.welcome_message,
           //   fromUser: false,
           // };
           // setMessages((prevMessages) => [welcomeMessage, ...prevMessages]); // Thêm vào đầu danh sách
-          setHasGreeted(true);
-          await AsyncStorage.setItem("chatHasGreeted", "true");
+          // setHasGreeted(true);
+          // await AsyncStorage.setItem("chatHasGreeted", "true");
         }
 
       } catch (error: any) {
@@ -179,7 +179,7 @@ Câu hỏi: ${input}
           {
             role: "system",
             content: `
-Bạn là PinBot – trợ lý thân thiện chuyên về pin và tái chế pin.
+Bạn là Bottery – trợ lý thân thiện chuyên về pin và tái chế pin.
 
 NHIỆM VỤ:
 - Trả lời về:
@@ -363,7 +363,7 @@ NGỮ CẢNH:
           <View style={{ flex: 1 }}>
             {/* Header */}
             <View style={styles.headerContainer}>
-              <Text style={styles.headerTitle}>PINBOT</Text>
+              <Text style={styles.headerTitle}>BOTTERY</Text>
               <TouchableOpacity onPress={() => setShowMenu(!showMenu)} style={styles.menuButton}>
                 <Icon name="ellipsis-vertical" size={28} color="white" />
               </TouchableOpacity>

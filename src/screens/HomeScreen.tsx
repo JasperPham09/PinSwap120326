@@ -185,8 +185,8 @@ const HomeScreen: React.FC = () => {
 
         <View style={styles.header}>
           <Text style={styles.headerTitle}>
-            <Text style={{ color: "white" }}>PIN</Text>
-            <Text style={{ color: "#F6E952" }}>SWAP</Text>
+            <Text style={{ color: "white" }}>CHARGE THE </Text>
+            <Text style={{ color: "#F6E952" }}>EARTH</Text>
           </Text>
           <Text style={styles.headerSubtitle}>Vì Một Hành Tinh Xanh</Text>
         </View>
